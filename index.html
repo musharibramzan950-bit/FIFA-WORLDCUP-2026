@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Musharib Football Hub | 2026 World Cup × Premier League × UCL Predictions</title>
+  <meta name="description" content="Musharib Football Hub: 2026 World Cup, Premier League, Champions League AI predictions and in-depth analysis, live scores, injury lists, pre/post-match articles, and a shooting challenge game." />
+  <meta name="keywords" content="Musharib,Football Hub,World Cup 2026,Premier League,UCL,AI Prediction,Football Analysis,Shooting Challenge" />
+  <link rel="canonical" href="https://musharib.football/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://musharib.football/" />
+  <meta property="og:title" content="Musharib Football Hub | 2026 World Cup × Premier League × UCL" />
+  <meta property="og:description" content="AI predictions, in-depth analysis, live scores and shooting mini-game — your one-stop for 2026 World Cup, Premier League and UCL." />
+  <meta property="og:image" content="https://musharib.football/img/og-cover.png?v=4" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Musharib Football Hub" />
+  <meta property="og:updated_time" content="2026-04-28T00:00:00+00:00" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Musharib Football Hub | 2026 World Cup × Premier League × UCL" />
+  <meta name="twitter:description" content="AI predictions, in-depth analysis, live scores and shooting mini-game — your one-stop for 2026 World Cup, Premier League and UCL." />
+  <meta name="twitter:image" content="https://musharib.football/img/og-cover.png?v=4" />
+
+  <!-- Push notifications disabled -->
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.init({
+        appId: '776ffd26-3aeb-4efe-a3a6-daecda7386a2',
+        notifyButton: { enable: false },
+        slidedown: { prompts: [] }
+      });
+    });
+  </script>
+
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="css/base.css?v=4" />
+  <link rel="stylesheet" href="css/components.css?v=9" />
+  <link rel="stylesheet" href="css/animations.css?v=4" />
+  <link rel="stylesheet" href="css/my-team.css?v=14" />
+</head>
+<body>
+
+  <!-- ========== Particle Background ========== -->
+  <div id="particles-bg"></div>
+
+  <!-- ========== Navigation Bar ========== -->
+  <header id="main-header">
+    <div class="header-inner">
+      <!-- Logo -->
+      <div class="logo" onclick="showSection('home')">
+        <img src="img/logo-musharib.png" alt="Musharib Football Hub" class="logo-img" style="width:40px;height:40px;border-radius:50%;object-fit:cover" />
+        <div class="logo-text">
+          <span class="logo-title">Musharib</span>
+          <span class="logo-sub">Football Hub</span>
+        </div>
+      </div>
+     <script>
+  window.__GUEST_MODE__ = true;
+  window.currentUser = { uid:'guest_visitor', displayName:'Guest', email:'', isGuest:true };
+  window.isLoggedIn = function(){ return true; };
+  window.isAuthenticated = function(){ return true; };
+  window.getUser = function(){ return window.currentUser; };
+  window.requireAuth = function(cb){ if(typeof cb==='function') cb(window.currentUser); };
+</script>
+      <!-- Tournament Switcher -->
+      <div class="tournament-switcher">
+        <button class="tournament-btn active" data-tournament="wc" title="2026 World Cup">
+          <img src="img/logo-wc.svg" alt="FIFA" class="t-logo"> <span class="t-label">World Cup</span>
+        </button>
+        <button class="tournament-btn" data-tournament="ucl" title="2025/26 UCL">
+          <img src="img/logo-ucl.svg" alt="UCL" class="t-logo"> <span class="t-label">UCL</span>
+        </button>
+        <button class="tournament-btn" data-tournament="epl" title="2025/26 Premier League">
+          <img src="img/logo-epl.png" alt="EPL" class="t-logo"> <span class="t-label">Premier League</span>
+        </button>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="main-nav">
+        <button class="nav-btn active" data-section="home">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </button>
+        <button class="nav-btn" data-section="schedule">
+          <i class="fas fa-calendar-alt"></i>
+          <span>Schedule</span>
+        </button>
+        <button class="nav-btn" data-section="predictions" id="nav-predict-btn">
+          <i class="fas fa-robot"></i>
+          <span>AI Predict</span>
+          <span class="nav-predict-badge" id="nav-predict-badge" style="display:none">0</span>
+        </button>
+        <button class="nav-btn" data-section="teams">
+          <i class="fas fa-shield-halved"></i>
+          <span>Teams</span>
+        </button>
+        <button class="nav-btn" data-section="stats">
+          <i class="fas fa-chart-bar"></i>
+          <span>Stats</span>
+        </button>
+        <button class="nav-btn" data-section="focus">
+          <i class="fas fa-newspaper"></i>
+          <span>Match Analysis</span>
+        </button>
+        <button class="nav-btn" data-section="arena">
+          <i class="fas fa-gamepad"></i>
+          <span>Arena</span>
+        </button>
+        <button class="nav-btn" data-section="friend-room">
+          <i class="fas fa-trophy"></i>
+          <span>Challenge</span>
+        </button>
+      </nav>
+
+      <!-- Streak Widget (hidden by default when no streak) -->
+      <div class="nav-streak-widget" id="nav-streak-widget"
+           style="display:none;cursor:pointer"
+           onclick="showOpinionPoll(null,{force:true});event.stopPropagation()"
+           title="Click to open today's Arena question">
+        <span class="nav-streak-flame">🔥</span>
+        <span class="nav-streak-num" id="nav-streak-num">0</span>
+      </div>
+
+      <!-- XP Level Widget -->
+      <div class="nav-xp-widget" id="nav-xp-widget" onclick="showSection('arena')" title="Click to enter Arena">
+        <span class="nav-xp-level" id="nav-xp-level">⚡ Lv.1</span>
+        <div class="nav-xp-mini-bar">
+          <div class="nav-xp-mini-fill" id="nav-xp-mini-fill" style="width:0%"></div>
+        </div>
+        <span class="nav-xp-pts" id="nav-xp-pts">0 XP</span>
+      </div>
+
+      <!-- Gem Display (logged in) -->
+      <div id="nav-gem-widget" class="nav-gem-widget" style="display:none;cursor:pointer" onclick="toggleGemPanel()" title="My Gems">
+        <span class="gem-ico"></span>
+        <span id="nav-gem-count" class="nav-gem-count">0</span>
+      </div>
+
+      <!-- Gem Info Dropdown Panel -->
+      <div id="gem-panel" class="gem-panel">
+        <div class="gem-panel-title">How to Earn Gems</div>
+        <div class="gem-panel-row"><span>❓ Daily quiz correct answer</span><span class="gem-panel-val earn">+1 / day</span></div>
+        <div class="gem-panel-row"><span>🔥 Streak 7 / 14 / 30 days</span><span class="gem-panel-val earn">+3 / +5 / +10</span></div>
+        <div class="gem-panel-row"><span>🏆 First champion prediction</span><span class="gem-panel-val earn">+2</span></div>
+        <div class="gem-panel-row"><span>📋 First group prediction</span><span class="gem-panel-val earn">+2</span></div>
+        <div class="gem-panel-row"><span>❤️ First team support</span><span class="gem-panel-val earn">+1</span></div>
+        <div class="gem-panel-row"><span>👥 Invite a friend</span><span class="gem-panel-val earn">+3</span></div>
+        <div class="gem-panel-row"><span>📋 Complete all daily tasks</span><span class="gem-panel-val earn">+1 / day</span></div>
+        <div class="gem-panel-row"><span>⬆️ Level up</span><span class="gem-panel-val earn">+2 ~ +10</span></div>
+        <button onclick="copyRefLink();toggleGemPanel()" class="gem-panel-invite-btn">📨 Copy Invite Link · +3 per invite</button>
+      </div>
+
+      <!-- Login removed: site runs in open guest mode -->
+
+      <!-- User Widget (logged in) -->
+      <div id="nav-user-widget" class="nav-user-widget" style="display:none" onclick="toggleUserMenu()">
+        <div class="nav-user-avatar">👤</div>
+        <span id="nav-user-name" class="nav-user-name">User</span>
+        <i class="fas fa-chevron-down" style="font-size:10px;color:var(--text-muted)"></i>
+        <!-- Dropdown Menu -->
+        <div id="user-dropdown" class="user-dropdown">
+          <button onclick="openNicknameModal(true);event.stopPropagation()">
+            <i class="fas fa-pen"></i> Edit Nickname
+          </button>
+          <button onclick="showSection('arena','leaderboard-list');event.stopPropagation()">
+            <i class="fas fa-trophy"></i> Leaderboard
+          </button>
+          <button onclick="openMyPredModal();event.stopPropagation()">
+            <i class="fas fa-clipboard-list"></i> My Prediction History
+            <span id="pred-badge" class="pred-badge" style="display:none"></span>
+          </button>
+          <button onclick="showOpinionPoll(null,{force:true});event.stopPropagation()">
+            <i class="fas fa-comments"></i> Arena Poll
+          </button>
+          <button onclick="showSection('arena');scrollToDailyTask();event.stopPropagation()">
+            <i class="fas fa-tasks"></i> Daily Tasks
+          </button>
+          <button onclick="showSection('arena');scrollToAchievements();event.stopPropagation()">
+            <i class="fas fa-medal"></i> My Achievements
+          </button>
+          <hr style="border-color:rgba(255,255,255,0.08);margin:4px 0">
+          <button onclick="openFeedbackModal();event.stopPropagation()">
+            <i class="fas fa-envelope"></i> Contact Musharib
+          </button>
+          <hr style="border-color:rgba(255,255,255,0.08);margin:4px 0">
+          <button onclick="logout();event.stopPropagation()" style="color:var(--danger)">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Hamburger Menu -->
+      <button class="hamburger" id="hamburger-btn">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Expanded Menu -->
+    <nav class="mobile-nav" id="mobile-nav">
+      <button class="nav-btn active" data-section="home"><i class="fas fa-home"></i> Home</button>
+      <button class="nav-btn" data-section="schedule"><i class="fas fa-calendar-alt"></i> Schedule</button>
+      <button class="nav-btn" data-section="predictions"><i class="fas fa-robot"></i> AI Predict</button>
+      <button class="nav-btn" data-section="teams"><i class="fas fa-shield-halved"></i> Teams</button>
+      <button class="nav-btn" data-section="stats"><i class="fas fa-chart-bar"></i> Stats</button>
+      <button class="nav-btn" data-section="focus"><i class="fas fa-newspaper"></i> Match Analysis</button>
+      <button class="nav-btn" data-section="arena"><i class="fas fa-gamepad"></i> Arena</button>
+      <button class="nav-btn" data-section="friend-room"><i class="fas fa-trophy"></i> Musharib Challenge</button>
+      <button class="nav-btn" data-section="contact"><i class="fas fa-envelope"></i> Contact</button>
+      <div class="mobile-nav-status" id="mobile-nav-status">
+        <div class="mobile-nav-stat" id="mobile-nav-streak-stat" style="display:none"><span class="mobile-nav-stat-icon">🔥</span> <span id="mobile-nav-streak">0</span> days</div>
+        <div class="mobile-nav-stat"><span class="mobile-nav-stat-icon">⭐</span> <span id="mobile-nav-xp">0 XP</span></div>
+        <div class="mobile-nav-stat" onclick="toggleGemPanel();event.stopPropagation()" style="cursor:pointer"><span class="mobile-nav-stat-icon">💎</span> <span id="mobile-nav-gem">0</span></div>
+        <div class="mobile-nav-stat"><span class="mobile-nav-stat-icon">🏅</span> Lv.<span id="mobile-nav-lv">1</span></div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========== Main Content ========== -->
+  <main id="main-content">
+
+    <!-- ===== Home ===== -->
+    <section id="section-home" class="page-section active">
+
+      <!-- Hero Section -->
+      <div class="hero">
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-badge" id="hero-badge">🏆 2026 FIFA WORLD CUP</div>
+          <h1 class="hero-title" id="hero-title">World Cup<br /><span class="hero-highlight">Prediction Platform</span></h1>
+          <p class="hero-desc" id="hero-desc">Combining AI data analysis and expert insights to give you deep coverage of every match at the 2026 USA/Canada/Mexico World Cup</p>
+
+          <!-- Countdown -->
+          <div class="countdown-container">
+            <div class="countdown-label">Time until kick-off</div>
+            <div class="countdown-blocks">
+              <div class="countdown-block">
+                <span class="countdown-num" id="cd-days">00</span>
+                <span class="countdown-unit">Days</span>
+              </div>
+              <div class="countdown-sep">:</div>
+              <div class="countdown-block">
+                <span class="countdown-num" id="cd-hours">00</span>
+                <span class="countdown-unit">Hours</span>
+              </div>
+              <div class="countdown-sep">:</div>
+              <div class="countdown-block">
+                <span class="countdown-num" id="cd-mins">00</span>
+                <span class="countdown-unit">Mins</span>
+              </div>
+              <div class="countdown-sep">:</div>
+              <div class="countdown-block">
+                <span class="countdown-num" id="cd-secs">00</span>
+                <span class="countdown-unit">Secs</span>
+              </div>
+            </div>
+            <div class="countdown-date" id="countdown-date">June 11, 2026 Opening · USA / Canada / Mexico</div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="showSection('schedule')">
+              <i class="fas fa-calendar-alt"></i> View Schedule
+            </button>
+            <button class="btn-secondary" onclick="showSection('predictions')">
+              <i class="fas fa-robot"></i> AI Predictions
+            </button>
+            <button class="btn-secondary" onclick="showSection('arena')">
+              <i class="fas fa-gamepad"></i> Arena
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="hero-stats" id="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num">48</span>
+            <span class="hero-stat-label">Teams</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">104</span>
+            <span class="hero-stat-label">Matches</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">16</span>
+            <span class="hero-stat-label">Venues</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">39</span>
+            <span class="hero-stat-label">Match Days</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pending Predictions (within 48 hours) -->
+      <div class="home-section home-pending-predict" id="home-pending-predict" style="display:none">
+        <div class="section-header">
+          <h2><i class="fas fa-bullseye"></i> Predict Now <span class="pending-predict-streak" id="pending-predict-streak"></span></h2>
+          <span class="section-badge" id="pending-predict-count"></span>
+        </div>
+        <div class="pending-predict-list" id="pending-predict-list"></div>
+      </div>
+
+      <!-- TG Channel Promo Card (auto-hides if already joined) -->
+      <div class="home-section home-section--compact" id="home-tg-channel-promo"></div>
+
+      <!-- Champion Prediction Top 5 -->
+      <div class="home-section">
+        <div class="section-header">
+          <h2><i class="fas fa-trophy"></i> Title Contenders Prediction</h2>
+          <span class="section-badge">AI Analysis</span>
+        </div>
+        <div id="champion-cards" class="champion-grid">
+          <div class="skeleton skeleton-card" style="height:120px"></div>
+          <div class="skeleton skeleton-card" style="height:120px"></div>
+          <div class="skeleton skeleton-card" style="height:120px"></div>
+        </div>
+      </div>
+
+      <!-- Daily Challenge -->
+      <div class="home-section" id="home-daily-section"></div>
+
+      <!-- Shooting Challenge Entry + Leaderboard -->
+      <div class="home-section home-section--compact">
+        <div class="rogue-arena-banner-wrap rogue-arena-banner-wrap--home">
+          <div class="rogue-arena-banner" onclick="goalBannerShoot(event)">
+            <div class="rogue-arena-banner-bg"></div>
+            <div class="goal-post-left"></div>
+            <div class="goal-post-right"></div>
+            <div class="goal-depth-shadow"></div>
+            <div class="rogue-arena-banner-content">
+              <div class="rogue-arena-banner-left">
+                <div class="rogue-arena-banner-icon"><span class="rogue-kick-ball">⚽</span></div>
+                <div>
+                  <div class="rogue-arena-banner-title">Shooting Challenge: Road to the World Cup</div>
+                  <div class="rogue-arena-banner-desc">Beat the high score, top the weekly leaderboard and win gems!</div>
+                </div>
+              </div>
+              <div class="rogue-arena-banner-btn"><i class="fas fa-futbol"></i> Shoot!</div>
+            </div>
+          </div>
+        </div>
+        <!-- Leaderboard (filled by JS, collapsed by default) -->
+        <div id="rogue-home-leaderboard" class="rogue-home-lb rogue-lb-collapsed"></div>
+        <button class="link-btn" id="rogue-lb-toggle" onclick="toggleRogueLb()" style="margin:8px auto;display:block">Show Leaderboard ↓</button>
+      </div>
+
+      <!-- Musharib Challenge Entry -->
+      <div class="home-section home-section--compact">
+        <div class="fr-home-banner" onclick="showSection('friend-room')">
+          <div class="fr-home-banner-bg"></div>
+          <div class="fr-home-banner-content">
+            <div class="fr-home-banner-icon"><i class="fas fa-trophy"></i></div>
+            <div class="fr-home-banner-main">
+              <div class="fr-home-banner-title">Musharib Challenge <span class="fr-home-banner-tag">NEW</span></div>
+              <div class="fr-home-banner-desc">Guess real match scores with friends · Live simulation 30 mins before kick-off</div>
+            </div>
+            <div class="fr-home-banner-btn">Enter Lobby →</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming Matches -->
+      <div class="home-section">
+        <div class="section-header">
+          <h2><i class="fas fa-fire"></i> Coming Up</h2>
+          <button class="link-btn" onclick="showSection('schedule')">View Full Schedule →</button>
+        </div>
+        <div id="upcoming-matches" class="upcoming-grid">
+          <div class="skeleton skeleton-card" style="height:100px"></div>
+          <div class="skeleton skeleton-card" style="height:100px"></div>
+        </div>
+      </div>
+
+      <!-- UCL Knockout Bracket (UCL only) -->
+      <div class="home-section" id="home-bracket-section" style="display:none">
+        <div class="section-header">
+          <h2><i class="fas fa-sitemap"></i> Knockout Bracket</h2>
+          <span class="section-badge">KNOCKOUT BRACKET</span>
+        </div>
+        <div id="home-bracket" class="home-bracket-wrap"></div>
+      </div>
+
+      <!-- Group Death Index / UCL League Table -->
+      <div class="home-section">
+        <div class="section-header" id="death-section-header">
+          <h2><i class="fas fa-skull"></i> Group of Death Index</h2>
+          <span class="section-badge">Intensity Ranking</span>
+          <button class="link-btn" id="death-toggle" onclick="toggleDeathGroups()">Show All ↓</button>
+        </div>
+        <div id="death-groups" class="death-grid highlights-collapsed"></div>
+      </div>
+
+      <!-- Tournament Highlights -->
+      <div class="home-section">
+        <div class="section-header">
+          <h2><i class="fas fa-star"></i> Top 10 Things to Watch</h2>
+          <button class="link-btn" id="highlights-toggle" onclick="toggleHighlights()">Show All ↓</button>
+        </div>
+        <div id="highlights-grid" class="highlights-grid highlights-collapsed"></div>
+      </div>
+
+    </section>
+
+    <!-- ===== Schedule ===== -->
+    <section id="section-schedule" class="page-section">
+      <div class="page-hero">
+        <h1><i class="fas fa-calendar-alt"></i> Full Schedule</h1>
+        <p>All times shown in <strong>PKT (UTC+5)</strong></p>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label>Stage</label>
+          <div class="filter-tabs" id="phase-filter">
+            <button class="filter-tab active" data-phase="all">All</button>
+            <button class="filter-tab" data-phase="group">Group Stage</button>
+            <button class="filter-tab" data-phase="r32">Round of 32</button>
+            <button class="filter-tab" data-phase="r16">Round of 16</button>
+            <button class="filter-tab" data-phase="qf">Quarter-Finals</button>
+            <button class="filter-tab" data-phase="sf">Semi-Finals</button>
+            <button class="filter-tab" data-phase="final">Final</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Group Filter</label>
+          <div class="filter-tabs" id="group-filter">
+            <button class="filter-tab active" data-group="all">All</button>
+            <button class="filter-tab" data-group="A">Group A</button>
+            <button class="filter-tab" data-group="B">Group B</button>
+            <button class="filter-tab" data-group="C">Group C</button>
+            <button class="filter-tab" data-group="D">Group D</button>
+            <button class="filter-tab" data-group="E">Group E</button>
+            <button class="filter-tab" data-group="F">Group F</button>
+            <button class="filter-tab" data-group="G">Group G</button>
+            <button class="filter-tab" data-group="H">Group H</button>
+            <button class="filter-tab" data-group="I">Group I</button>
+            <button class="filter-tab" data-group="J">Group J</button>
+            <button class="filter-tab" data-group="K">Group K</button>
+            <button class="filter-tab" data-group="L">Group L</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schedule List -->
+      <div id="schedule-list" class="schedule-list">
+        <div class="skeleton skeleton-card" style="height:70px"></div>
+        <div class="skeleton skeleton-card" style="height:70px"></div>
+        <div class="skeleton skeleton-card" style="height:70px"></div>
+        <div class="skeleton skeleton-card" style="height:70px"></div>
+      </div>
+    </section>
+
+    <!-- ===== AI Predictions ===== -->
+    <section id="section-predictions" class="page-section">
+      <div class="page-hero">
+        <h1><i class="fas fa-robot"></i> AI Match Predictions</h1>
+        <p>Deep predictions powered by historical data, current form and tactical analysis</p>
+      </div>
+
+      <!-- AI Accuracy Banner -->
+      <div class="ai-banner">
+        <div class="ai-banner-inner">
+          <i class="fas fa-brain"></i>
+          <span>This prediction model analyses FIFA rankings, last 5 match performance, head-to-head history, player form and tactical matchups</span>
+          <span class="ai-tag">Analyst + AI Double Verified</span>
+        </div>
+      </div>
+
+      <!-- Pending Predictions (within 48 hours, synced with home) -->
+      <div class="home-section home-pending-predict" id="predictions-pending-predict" style="display:none">
+        <div class="section-header">
+          <h2><i class="fas fa-bullseye"></i> Predict Now <span class="pending-predict-streak" id="predictions-pending-predict-streak"></span></h2>
+          <span class="section-badge" id="predictions-pending-predict-count"></span>
+        </div>
+        <div class="pending-predict-list" id="predictions-pending-predict-list"></div>
+      </div>
+
+      <!-- Featured Predictions -->
+      <div class="home-section">
+        <div class="section-header">
+          <h2><i class="fas fa-fire"></i> Featured Key Match Predictions</h2>
+        </div>
+        <div id="featured-predictions" class="featured-predictions-grid"></div>
+      </div>
+
+      <!-- All Predictions List -->
+      <div class="home-section">
+        <div class="section-header">
+          <h2><i class="fas fa-list"></i> All Match Predictions</h2>
+          <div class="filter-tabs" id="pred-filter">
+            <button class="filter-tab active" data-pred="all">All</button>
+            <button class="filter-tab" data-pred="high">High Confidence</button>
+            <button class="filter-tab" data-pred="upset">Upset Picks</button>
+          </div>
+        </div>
+        <div id="predictions-list" class="predictions-list">
+          <div class="skeleton skeleton-card" style="height:80px"></div>
+          <div class="skeleton skeleton-card" style="height:80px"></div>
+          <div class="skeleton skeleton-card" style="height:80px"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===== Teams ===== -->
+    <section id="section-teams" class="page-section">
+      <div class="page-hero">
+        <h1><i class="fas fa-shield-halved"></i> All 48 Teams</h1>
+        <p>Complete analysis of every team at the 2026 World Cup</p>
+      </div>
+
+      <!-- Search & Filter -->
+      <div class="team-filter-bar">
+        <input type="text" id="team-search" placeholder="🔍  Search team name..." class="team-search-input" />
+        <div class="filter-tabs" id="conf-filter">
+          <button class="filter-tab active" data-conf="all">All</button>
+          <button class="filter-tab" data-conf="UEFA">Europe</button>
+          <button class="filter-tab" data-conf="CONMEBOL">South America</button>
+          <button class="filter-tab" data-conf="CAF">Africa</button>
+          <button class="filter-tab" data-conf="AFC">Asia</button>
+          <button class="filter-tab" data-conf="CONCACAF">CONCACAF</button>
+          <button class="filter-tab" data-conf="OFC">Oceania</button>
+        </div>
+      </div>
+
+      <!-- Teams Grid -->
+      <div id="teams-grid" class="teams-grid"></div>
+
+    </section>
+
+    <!-- ===== Stats ===== -->
+    <section id="section-stats" class="page-section">
+      <div class="page-hero">
+        <h1><i class="fas fa-chart-bar"></i> Statistics & Standings</h1>
+        <p>Group standings, top scorers, and all key statistics</p>
+      </div>
+
+      <!-- Stats Tabs -->
+      <div class="stats-tabs">
+        <button class="stats-tab active" data-stats="standings">Group Standings</button>
+        <button class="stats-tab" data-stats="scorers">Top Scorers</button>
+        <button class="stats-tab" data-stats="assists">Assists</button>
+        <button class="stats-tab" data-stats="keepers">Goalkeeper Stats</button>
+        <button class="stats-tab" data-stats="rankings">FIFA Rankings</button>
+      </div>
+
+      <div id="stats-content" class="stats-content"></div>
+    </section>
+
+    <!-- ===== Arena ===== -->
+    <section id="section-arena" class="page-section"></section>
+
+    <!-- ===== Match Analysis ===== -->
+    <section id="section-focus" class="page-section">
+      <div class="page-hero">
+        <h1><i class="fas fa-newspaper"></i> Match Analysis</h1>
+        <p>In-depth analysis and feature articles to help you understand every key fixture</p>
+      </div>
+
+      <!-- Featured Article -->
+      <div id="focus-featured" class="focus-featured"></div>
+
+      <!-- Articles List -->
+      <div id="focus-articles" class="focus-articles-grid"></div>
+    </section>
+
+    <!-- ===== Musharib Challenge (Friend Room) ===== -->
+    <section id="section-friend-room" class="page-section">
+      <div class="fr-lobby-wrap">
+        <div class="fr-lobby-header">
+          <div class="fr-lobby-title">
+            <h2><i class="fas fa-trophy"></i> Musharib Challenge</h2>
+            <p class="fr-lobby-sub">Predict scores with friends and watch the live simulated match</p>
+          </div>
+          <div class="fr-lobby-header-actions">
+            <button class="fr-lobby-replay-tutorial" onclick="window.replayChallengeTutorial && window.replayChallengeTutorial()" title="Replay Tutorial">
+              <i class="fas fa-circle-question"></i> Replay Tutorial
+            </button>
+            <button class="btn-primary fr-lobby-create" onclick="FriendRoom.openCreateModal()">
+              <i class="fas fa-plus"></i> Create Room
+            </button>
+          </div>
+        </div>
+
+        <div class="fr-lobby-filter">
+          <span class="fr-pill fr-pill--active">Open This Week</span>
+          <input class="fr-search" id="fr-search-input" placeholder="Search room number or match" />
+        </div>
+
+        <div class="fr-lobby-table">
+          <div class="fr-lobby-thead">
+            <span>Room</span>
+            <span>Type</span>
+            <span>Match</span>
+            <span>Kick-off Countdown</span>
+            <span>Stake</span>
+            <span>Players</span>
+            <span></span>
+          </div>
+          <div class="fr-lobby-tbody" id="fr-lobby-list">
+            <div class="fr-loading">Loading lobby…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  
+  <!-- ========== Contact / About Musharib ========== -->
+  <section id="section-contact" class="page-section">
+    <div style="max-width:600px;margin:0 auto;padding:24px 16px">
+      <h2 style="text-align:center;font-size:24px;font-weight:900;margin-bottom:8px">📬 Contact Musharib</h2>
+      <p style="text-align:center;color:var(--text-secondary);margin-bottom:28px;font-size:14px">Get in touch or follow along</p>
+      <div style="display:flex;flex-direction:column;gap:14px">
+
+        <a href="mailto:musharibramzan950@gmail.com" target="_blank" rel="noopener"
+           style="display:flex;align-items:center;gap:14px;padding:16px 20px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:14px;text-decoration:none;color:var(--text-primary);transition:background 0.2s"
+           onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+          <span style="font-size:28px">📧</span>
+          <div>
+            <div style="font-weight:700;font-size:15px">Gmail</div>
+            <div style="color:var(--text-secondary);font-size:13px">musharibramzan950@gmail.com</div>
+          </div>
+        </a>
+
+        <a href="https://www.linkedin.com/in/musharib-ramzan-6609a739b" target="_blank" rel="noopener"
+           style="display:flex;align-items:center;gap:14px;padding:16px 20px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:14px;text-decoration:none;color:var(--text-primary);transition:background 0.2s"
+           onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+          <span style="font-size:28px">💼</span>
+          <div>
+            <div style="font-weight:700;font-size:15px">LinkedIn</div>
+            <div style="color:var(--text-secondary);font-size:13px">Musharib Ramzan</div>
+          </div>
+        </a>
+
+        <a href="https://linktr.ee/Musharib_" target="_blank" rel="noopener"
+           style="display:flex;align-items:center;gap:14px;padding:16px 20px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:14px;text-decoration:none;color:var(--text-primary);transition:background 0.2s"
+           onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+          <span style="font-size:28px">🌿</span>
+          <div>
+            <div style="font-weight:700;font-size:15px">Linktree</div>
+            <div style="color:var(--text-secondary);font-size:13px">linktr.ee/Musharib_</div>
+          </div>
+        </a>
+
+        <a href="https://github.com/musharibramzan950-bit" target="_blank" rel="noopener"
+           style="display:flex;align-items:center;gap:14px;padding:16px 20px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:14px;text-decoration:none;color:var(--text-primary);transition:background 0.2s"
+           onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+          <span style="font-size:28px">🐙</span>
+          <div>
+            <div style="font-weight:700;font-size:15px">GitHub</div>
+            <div style="color:var(--text-secondary);font-size:13px">musharibramzan950-bit</div>
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/___musharib____" target="_blank" rel="noopener"
+           style="display:flex;align-items:center;gap:14px;padding:16px 20px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:14px;text-decoration:none;color:var(--text-primary);transition:background 0.2s"
+           onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+          <span style="font-size:28px">📸</span>
+          <div>
+            <div style="font-weight:700;font-size:15px">Instagram</div>
+            <div style="color:var(--text-secondary);font-size:13px">@___musharib____</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ========== Global Match Prediction Modal ========== -->
+  <div id="team-modal" class="modal-overlay" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ========== Footer ========== -->
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="img/logo-musharib.png" alt="Musharib Football Hub" style="width:32px;height:32px;border-radius:50%;object-fit:cover" />
+        <div>
+          <div class="footer-title">Musharib Football Hub — Football Prediction &amp; Analysis Platform</div>
+          <div class="footer-sub">Predictions are for reference only. This platform is not involved in any betting activities.</div>
+        </div>
+      </div>
+      <div class="footer-info">
+        <span>🇺🇸 USA &nbsp;·&nbsp; 🇨🇦 Canada &nbsp;·&nbsp; 🇲🇽 Mexico</span>
+        <span>June 11, 2026 — July 19, 2026</span>
+        <span>All times displayed in PKT (UTC+5)</span>
+      </div>
+      <!-- Contact / Social Links -->
+      <div class="footer-contact" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0">
+        <a href="mailto:musharibramzan950@gmail.com" title="Gmail" style="color:inherit;text-decoration:none;opacity:.8">
+          <i class="fas fa-envelope"></i> musharibramzan950@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/musharib-ramzan-6609a739b" target="_blank" rel="noopener" title="LinkedIn" style="color:inherit;text-decoration:none;opacity:.8">
+          <i class="fab fa-linkedin"></i> LinkedIn
+        </a>
+        <a href="https://linktr.ee/Musharib_" target="_blank" rel="noopener" title="Linktree" style="color:inherit;text-decoration:none;opacity:.8">
+          🌳 Linktree
+        </a>
+        <a href="https://github.com/musharibramzan950-bit" target="_blank" rel="noopener" title="GitHub" style="color:inherit;text-decoration:none;opacity:.8">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+        <a href="https://www.instagram.com/___musharib____" target="_blank" rel="noopener" title="Instagram" style="color:inherit;text-decoration:none;opacity:.8">
+          <i class="fab fa-instagram"></i> @___musharib____
+        </a>
+      </div>
+      <div class="footer-feedback">
+        <button class="feedback-btn" onclick="openFeedbackModal()">📮 Inbox · Leave a Message</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Contact / Feedback Modal -->
+  <div id="feedback-modal" class="feedback-modal-overlay" style="display:none" onclick="if(event.target===this)closeFeedbackModal()">
+    <div class="feedback-modal-box">
+      <div class="feedback-modal-header">
+        <h2>📮 Musharib's Inbox</h2>
+        <button class="feedback-modal-close" onclick="closeFeedbackModal()">&times;</button>
+      </div>
+      <div class="feedback-modal-body">
+        <div class="feedback-tabs">
+          <button class="feedback-tab active" data-tab="write">✏️ Write</button>
+          <button class="feedback-tab" data-tab="mine">📂 My Records</button>
+        </div>
+        <div class="feedback-tab-pane" data-pane="write">
+        <p class="feedback-intro">Got suggestions, bug reports, or just something to say? Write to me directly — I read every message.<br><span class="feedback-privacy">🔒 Only you can see your records; other users cannot see what anyone else has written.</span></p>
+        <form id="feedback-form" onsubmit="submitFeedback(event)">
+          <div class="feedback-row">
+            <label>Type</label>
+            <div class="feedback-cats">
+              <button type="button" class="feedback-cat active" data-cat="Suggestion">💡 Suggestion</button>
+              <button type="button" class="feedback-cat" data-cat="Bug">🐛 Bug</button>
+              <button type="button" class="feedback-cat" data-cat="Praise">❤️ Praise</button>
+              <button type="button" class="feedback-cat" data-cat="Other">💬 Other</button>
+            </div>
+          </div>
+          <div class="feedback-row">
+            <label for="feedback-nick">Nickname (optional)</label>
+            <input type="text" id="feedback-nick" maxlength="20" placeholder="Leave blank = anonymous" />
+          </div>
+          <div class="feedback-row">
+            <label for="feedback-content">Message <span class="feedback-len" id="feedback-len">0/500</span></label>
+            <textarea id="feedback-content" maxlength="500" rows="6" required placeholder="Up to 500 chars — be as specific as possible (which page, which button, what you saw)"></textarea>
+          </div>
+          <p class="feedback-reply-hint">Replies will appear in the "📂 My Records" tab — check back later!</p>
+          <div class="feedback-actions">
+            <button type="button" class="feedback-cancel" onclick="closeFeedbackModal()">Cancel</button>
+            <button type="submit" class="feedback-submit" id="feedback-submit-btn">📨 Send</button>
+          </div>
+          <div class="feedback-status" id="feedback-status"></div>
+        </form>
+        </div>
+        <div class="feedback-tab-pane" data-pane="mine" style="display:none">
+          <p class="feedback-intro">📂 Your recent messages (last 50) — only visible to you.</p>
+          <div id="feedback-my-list" class="feedback-my-list">
+            <div class="feedback-empty">Loading…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Prediction History Modal -->
+  <div id="pred-history-modal" class="pred-modal-overlay" style="display:none" onclick="if(event.target===this)closePredModal()">
+    <div class="pred-modal-box">
+      <div class="pred-modal-header">
+        <h2><i class="fas fa-clipboard-list"></i> My Prediction History</h2>
+        <button class="pred-modal-close" onclick="closePredModal()">&times;</button>
+      </div>
+      <div class="filter-tabs pred-modal-filter" id="modal-pred-filter">
+        <button class="filter-tab active" data-mypred="all">All</button>
+        <button class="filter-tab" data-mypred="settled">Settled</button>
+        <button class="filter-tab" data-mypred="pending">Pending</button>
+      </div>
+      <div id="modal-pred-history" class="pred-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- JS load order: data → tournament → app → supabase -->
+  <script src="js/data-teams.js?v=4"></script>
+  <script src="js/data-matches.js?v=4"></script>
+  <script src="js/data-articles.js?v=4"></script>
+  <!-- UCL Data -->
+  <script src="js/ucl-data-teams.js?v=4"></script>
+  <script src="js/ucl-data-matches.js?v=4"></script>
+  <script src="js/ucl-data-daily.js?v=4"></script>
+  <script src="js/ucl-data-articles.js?v=4"></script>
+  <!-- EPL Data -->
+  <script src="js/epl-data-teams.js?v=4"></script>
+  <script src="js/epl-data-daily.js?v=4"></script>
+  <script src="js/epl-data-articles.js?v=4"></script>
+  <!-- Tournament Controller -->
+  <script src="js/tournament.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/data-opinions.js?v=4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="js/opinion-poll.js"></script>
+  <script src="js/opinion-history.js"></script>
+  <script src="js/match-sim.js"></script>
+  <script src="js/friend-room.js"></script>
+  <script src="js/friend-room-og-client.js"></script>
+  <script src="js/data-fix.js"></script>
+  <script src="js/auto-refresh.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/gems.js"></script>
+  <script src="js/feedback-modal.js"></script>
+  <script src="js/share-card.js"></script>
+  <script src="js/onboarding.js"></script>
+  <script src="js/predict-hub.js"></script>
+  <script src="js/tg-channel-promo.js"></script>
+  <!-- My Team Phase 1 (Beta - feature flag: localStorage.mt_beta='1') -->
+  <script src="js/lpc-ssr-looks.js"></script>
+  <script src="js/lpc-renderer.js"></script>
+  <script src="js/team-crests.js"></script>
+  <script src="js/my-team-api.js"></script>
+  <script src="js/my-team-gacha.js"></script>
+  <script src="js/my-team-match.js"></script>
+   <script src="js/my-team-modal.js"></script>
+  <script src="js/my-team-fab.js"></script>
+  <script src="js/my-team-dev.js"></script>
+  <!-- UCL Live Score Loader (auto-syncs from football-data.org) -->
+  <script src="js/ucl-live-loader.js"></script>
+  <!-- EPL Live Score Loader -->
+  <script src="js/epl-live-loader.js"></script>
+  <!-- Back to Top Button -->
+  <button id="btn-back-top" class="btn-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to Top">
+    <i class="fa-solid fa-chevron-up"></i>
+  </button>
+  <!-- Arena Float Button (visible to all visitors) -->
+  <button id="btn-arena-float" class="btn-arena-float"
+    onclick="showOpinionPoll(null,{force:true})"
+    aria-label="Arena Poll - Today's Vote">
+    <span class="btn-arena-float-ring"></span>
+    <span class="btn-arena-float-icon">⚔️</span>
+    <span class="btn-arena-float-label">Arena Poll</span>
+  </button>
+  <!-- Inbox Float Button (visible to all visitors) -->
+  <button id="btn-feedback-float" class="btn-feedback-float"
+    onclick="openFeedbackModal()"
+    aria-label="Musharib Inbox - Leave a message"
+    title="Inbox · Leave a message for Musharib">
+    📮
+  </button>
+
+  <script src="js/fx.js" defer></script>
+  <script src="js/rogue.js" defer></script>
+  <script src="js/translate.js"></script>
+</body>
+</html>

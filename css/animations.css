@@ -1,0 +1,366 @@
+/* =============================================
+   ANIMATIONS.CSS — 所有動畫與過場效果
+   ============================================= */
+
+/* ---------- Musharib轉場動畫 ---------- */
+#maddy-splash {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(10, 15, 30, 0.7);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.15s;
+}
+#maddy-splash.active {
+  opacity: 1;
+  animation: maddySplash 0.6s ease-out both;
+}
+#maddy-splash img {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  animation: maddyBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes maddySplash {
+  0%   { opacity: 1; }
+  60%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes maddyBounce {
+  0%   { transform: scale(0.3) rotate(-15deg); opacity: 0; }
+  40%  { transform: scale(1.15) rotate(5deg); opacity: 1; }
+  60%  { transform: scale(0.95) rotate(-2deg); opacity: 1; }
+  80%  { transform: scale(1.05) rotate(0deg); opacity: 1; }
+  100% { transform: scale(0.8) rotate(0deg); opacity: 0; }
+}
+
+/* ---------- 頁面切換動畫 ---------- */
+.page-section {
+  animation: none;
+}
+.page-section.active {
+  animation: fadeSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 卡片出現動畫（stagger） ---------- */
+.champion-card,
+.upcoming-card,
+.team-card,
+.focus-article-card,
+.death-card {
+  animation: cardReveal 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.champion-card:nth-child(1) { animation-delay: 0.05s; }
+.champion-card:nth-child(2) { animation-delay: 0.10s; }
+.champion-card:nth-child(3) { animation-delay: 0.15s; }
+.champion-card:nth-child(4) { animation-delay: 0.20s; }
+.champion-card:nth-child(5) { animation-delay: 0.25s; }
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- Hero 進場動畫 ---------- */
+.hero-badge   { animation: fadeSlideIn 0.6s 0.1s both; }
+.hero-title   { animation: fadeSlideIn 0.6s 0.2s both; }
+.hero-desc    { animation: fadeSlideIn 0.6s 0.3s both; }
+.countdown-container { animation: fadeSlideIn 0.6s 0.4s both; }
+.hero-actions { animation: fadeSlideIn 0.6s 0.5s both; }
+.hero-stats   { animation: fadeSlideIn 0.6s 0.6s both; }
+
+/* ---------- 倒計時數字跳動 ---------- */
+.countdown-num {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.countdown-num.tick {
+  animation: numTick 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes numTick {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.18); color: #fff; }
+  100% { transform: scale(1); }
+}
+
+/* ---------- 金色光暈脈衝（冠軍卡第一名） ---------- */
+.champion-card:nth-child(1) {
+  animation: cardReveal 0.5s 0.05s both, goldPulse 3s 1s ease-in-out infinite;
+}
+@keyframes goldPulse {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50%       { box-shadow: 0 0 28px 4px var(--accent-glow); }
+}
+
+/* ---------- Logo 圖示旋轉 ---------- */
+.logo-icon {
+  display: inline-block;
+  animation: ballSpin 8s linear infinite;
+}
+@keyframes ballSpin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ---------- Nav 活躍指示線延伸 ---------- */
+.nav-btn.active::after {
+  animation: lineGrow 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes lineGrow {
+  from { width: 0; opacity: 0; }
+  to   { width: 20px; opacity: 1; }
+}
+
+/* ---------- 機率條動畫 ---------- */
+.prob-bar-win, .prob-bar-draw, .prob-bar-lose,
+.prob-track-win, .prob-track-draw, .prob-track-lose {
+  animation: barGrow 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation-delay: 0.3s;
+  transform-origin: left center;
+}
+@keyframes barGrow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ---------- 死亡指數進度條 ---------- */
+.death-bar-fill {
+  animation: barGrow 1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+  transform-origin: left center;
+}
+
+/* ---------- 彈窗出現動畫 ---------- */
+.modal-overlay.open .modal-box,
+.article-modal-overlay.open .article-modal-box {
+  animation: modalIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(-24px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- 骨架屏 Loading ---------- */
+.skeleton {
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0.05) 25%,
+    rgba(255,255,255,0.10) 50%,
+    rgba(255,255,255,0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ---------- Scroll 出現（JS 控制 class） ---------- */
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1; transform: translateY(0);
+}
+
+/* ---------- 漂浮粒子 ---------- */
+.particle {
+  position: fixed; border-radius: 50%;
+  pointer-events: none; z-index: 0;
+  background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+  animation: floatParticle linear infinite;
+}
+@keyframes floatParticle {
+  0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.3; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+/* ---------- 匹配卡懸浮發光 ---------- */
+.match-card:hover {
+  box-shadow: 0 8px 32px var(--accent-bg);
+}
+.featured-pred-card:hover {
+  box-shadow: 0 16px 48px var(--accent-bg);
+}
+
+/* ---------- 按鈕點擊波紋 ---------- */
+.btn-primary:active  { transform: scale(0.97); }
+.btn-secondary:active { transform: scale(0.97); }
+.filter-tab:active   { transform: scale(0.95); }
+
+/* ---------- 頁面切換淡出 ---------- */
+.page-section.leaving {
+  animation: fadeOut 0.2s ease both;
+  pointer-events: none;
+}
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+
+/* ---------- Points表行高亮 ---------- */
+.standings-table tr {
+  transition: background 0.2s ease;
+}
+
+/* ---------- 數字計數動畫（JS觸發） ---------- */
+.count-up {
+  transition: all 0.5s ease;
+}
+
+/* ---------- 讀取More箭頭動畫 ---------- */
+.read-more { transition: var(--transition); display: inline-flex; align-items: center; gap: 4px; }
+.read-more::after { content: '→'; transition: transform 0.2s ease; }
+.focus-article-card:hover .read-more::after { transform: translateX(4px); }
+
+/* ========== 競技場 Arena 動畫 ========== */
+@keyframes arenaGlow {
+  0%,100% { box-shadow: 0 0 20px var(--accent-border), 0 0 40px var(--accent-bg); }
+  50%      { box-shadow: 0 0 30px var(--accent-glow), 0 0 60px var(--accent-bg); }
+}
+@keyframes neonPulse {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.6; }
+}
+@keyframes streakFire {
+  0%,100% { text-shadow: 0 0 10px #ff6d00, 0 0 20px #ff6d00; }
+  50%      { text-shadow: 0 0 20px #ff9800, 0 0 40px #ff6d00, 0 0 60px #e53935; }
+}
+@keyframes badgePulse {
+  0%,100% { transform: scale(1); }
+  50%      { transform: scale(1.2); }
+}
+@keyframes cardShine {
+  0%   { left: -100%; }
+  100% { left: 200%; }
+}
+@keyframes arenaReveal {
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes progressFill {
+  from { width: 0; }
+}
+@keyframes floatUp {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+@keyframes rainbowBorder {
+  0%   { border-color: #f0c040; }
+  25%  { border-color: #4caf50; }
+  50%  { border-color: #2196f3; }
+  75%  { border-color: #e91e63; }
+  100% { border-color: #f0c040; }
+}
+.arena-nav-badge { animation: badgePulse 1.5s ease-in-out infinite; }
+
+/* ========== 賽事切換轉場效果 ========== */
+.tournament-transition {
+  position: fixed; inset: 0; z-index: 99999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* 中央光環爆發 */
+.tt-flash {
+  position: absolute; top: 50%; left: 50%;
+  width: 0; height: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, var(--tt-color) 0%, transparent 70%);
+  animation: ttFlashBurst 0.9s cubic-bezier(0.25, 0, 0, 1) forwards;
+}
+@keyframes ttFlashBurst {
+  0%   { width: 0; height: 0; opacity: 0.9; }
+  60%  { opacity: 0.6; }
+  100% { width: 300vmax; height: 300vmax; opacity: 0; }
+}
+
+/* 橫向色帶刷過 */
+.tt-wipe {
+  position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent 0%, var(--tt-color) 30%, var(--tt-color) 70%, transparent 100%);
+  opacity: 0.35;
+  animation: ttWipe 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes ttWipe {
+  0%   { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* 中央 Emoji + 文字 */
+.tt-emblem {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  animation: ttEmblemPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  filter: drop-shadow(0 0 40px var(--tt-color));
+}
+.tt-maddy {
+  width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
+}
+.tt-emblem-icon {
+  font-size: 72px;
+  animation: ttEmblemSpin 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.tt-emblem-text {
+  font-size: 18px; font-weight: 900; letter-spacing: 4px;
+  color: #fff; text-shadow: 0 0 30px var(--tt-color);
+  opacity: 0;
+  animation: ttTextReveal 0.4s 0.3s ease forwards;
+}
+@keyframes ttEmblemPop {
+  0%   { transform: translate(-50%, -50%) scale(0) rotate(-20deg); opacity: 0; }
+  50%  { transform: translate(-50%, -50%) scale(1.3) rotate(5deg); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 0; }
+}
+@keyframes ttEmblemSpin {
+  0%   { transform: rotate(-180deg) scale(0); }
+  50%  { transform: rotate(10deg) scale(1.4); }
+  100% { transform: rotate(0deg) scale(0); }
+}
+@keyframes ttTextReveal {
+  0%   { opacity: 0; transform: translateY(10px); letter-spacing: 12px; }
+  60%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-5px); letter-spacing: 4px; }
+}
+
+/* 粒子爆發 */
+.tt-particle {
+  position: absolute; border-radius: 50%;
+  background: var(--tt-color);
+  animation: ttParticleExplode 0.8s cubic-bezier(0.25, 0, 0, 1) forwards;
+}
+@keyframes ttParticleExplode {
+  0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes ttParticleFly {
+  0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+}
+
+/* 邊框閃光 */
+.tt-border-flash {
+  position: absolute; inset: 0;
+  border: 3px solid var(--tt-color);
+  opacity: 0;
+  animation: ttBorderFlash 0.6s 0.1s ease forwards;
+}
+@keyframes ttBorderFlash {
+  0%   { opacity: 0; inset: 40px; border-radius: 50%; }
+  30%  { opacity: 0.8; }
+  100% { opacity: 0; inset: -10px; border-radius: 0; }
+}
+
+/* 切換後的內容淡入 */
+.tt-content-enter {
+  animation: ttContentEnter 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes ttContentEnter {
+  from { opacity: 0; transform: scale(0.97); filter: blur(4px); }
+  to   { opacity: 1; transform: scale(1); filter: blur(0); }
+}

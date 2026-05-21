@@ -1,0 +1,333 @@
+const ARTICLES = [
+  {
+    id:16, cat:'Group Analysis', date:'2026-05-13', readTime:'9 min',
+    title:'倒數29天：C組前瞻——巴西Injuries滿營、摩洛哥黑馬再襲、海地52年後重返世界盃',
+    desc:'C組是本屆公認的「死亡之組」：巴西失去 Militão 和 Rodrygo 卻仍是奪冠大熱；摩洛哥2022Semi-final後再進化；蘇格蘭時隔28年回歸；海地書寫歷史。Ancelotti 的國際賽首秀從地獄組Start。',
+    body:`<h3>C組：紙面最強 vs 最危險的Challenge者</h3>
+
+<p>距離 2026 世界盃開幕僅剩 <b>29 天</b>。C 組匯集了衛冕亞軍巴西、2022 Semi-final摩洛哥、闊別 28 年的蘇格蘭、以及 52 年後重返世界盃的海地——這是一個<b>沒有弱旅但充滿變數</b>的死亡之組。</p>
+
+<table style="width:100%;border-collapse:collapse;margin:12px 0">
+<tr style="background:#1a1a2e;color:#fff"><th style="padding:8px">Teams</th><th style="padding:8px">FIFA Rank</th><th style="padding:8px">關鍵Player</th><th style="padding:8px">核心看點</th></tr>
+<tr style="background:#f8f8f8"><td style="padding:8px">🇧🇷 巴西</td><td style="padding:8px">#6</td><td style="padding:8px">Vinicius Jr、Endrick、Marquinhos</td><td style="padding:8px">Ancelotti 執教首屆世界盃，Militão + Rodrygo 雙傷報銷</td></tr>
+<tr><td style="padding:8px">🇲🇦 摩洛哥</td><td style="padding:8px">#8</td><td style="padding:8px">Hakimi、Amrabat、Bouaddi</td><td style="padding:8px">2022 Semi-final後陣容升級，Ouahbi 接班 Regragui</td></tr>
+<tr style="background:#f8f8f8"><td style="padding:8px">🏴󠁧󠁢󠁳󠁣󠁴󠁿 蘇格蘭</td><td style="padding:8px">第 43</td><td style="padding:8px">McTominay、Robertson、Adams</td><td style="padding:8px">1998 年後首度參賽，Clarke 的紀律防守是王牌</td></tr>
+<tr><td style="padding:8px">🇭🇹 海地</td><td style="padding:8px">#83</td><td style="padding:8px">Isidor、Bellegarde、Placide</td><td style="padding:8px">1974 後首度參賽，加勒比海僅有的兩支世界盃國家之一</td></tr>
+</table>
+
+<h3>🇧🇷 巴西：Ancelotti 的夢幻與噩夢</h3>
+
+<p>Carlo Ancelotti 在皇馬帶出兩座歐冠後轉戰國際賽場，接手巴西國家隊是他職業生涯最後一塊拼圖。但命運並不客氣——<b>Eder Militão 大腿股二頭肌手術確定缺席世界盃</b>（4月底 vs 阿拉維斯受傷，恢復期 5 個月），加上 <b>Rodrygo 前十字韌帶 + 半月板撕裂賽季報銷</b>，巴西在右翼和中衛兩個位置痛失核心。</p>
+
+<p><b>Estevao</b>（切爾西）因腿後肌傷飛回巴西治療，已Confirm落選 55 人初選名單，確定無緣世界盃。不過 Ancelotti 的 55 人初選名單驚喜地包含了 <b>Neymar</b>——這位 34 歲的老將在桑托斯的表現有回春跡象，但能否入選最終 26 人仍是問號。Ancelotti 預計 5 月 18 日在里約「明日博物館」公布最終名單。</p>
+
+<p><b>預計先發陣容（4-2-3-1）</b></p>
+<ul>
+<li><b>GK</b>：Ederson（費內巴切）</li>
+<li><b>DEF</b>：Danilo（弗拉門戈）、Marquinhos（PSG）、Gabriel（兵工廠）、Wendell（聖保羅）</li>
+<li><b>MID</b>：Bruno Guimarães（紐卡索）、Lucas Paquetá（弗拉門戈）</li>
+<li><b>攻擊</b>：Raphinha（巴塞隆納）、Endrick（里昂，外借自皇馬）、Rayan（伯恩茅斯）</li>
+<li><b>FWD</b>：Vinicius Jr（皇馬）</li>
+</ul>
+
+<p>Vinicius Jr 是巴西的絕對核心。2024 金球獎第二名的他本季在皇馬表現依然頂級，但<b>巴西國家隊的 Vinicius 和皇馬的 Vinicius 是兩Profile</b>——國際賽約 47 場僅 8 球的效率，與俱樂部的火力形成強烈反差。Ancelotti 能否在國家隊Copy皇馬的戰術環境，讓 Vinicius 解鎖國際賽模式，將決定巴西的上限。</p>
+
+<h3>🇲🇦 摩洛哥：2022 Semi-final不是終點</h3>
+
+<p>2022 卡達世界盃，摩洛哥震驚全球——Group Stage擊敗比利時、逼D克羅埃西亞出線，淘汰賽連斬西班牙和葡萄牙殺入Semi-final，成為史上第一支闖入世界盃半Final的非洲Teams。四年後，他們帶著更強的陣容回來了。</p>
+
+<p>新任主帥 <b>Mohamed Ouahbi</b> 接替 Regragui，延續高強度防守反擊的DNA。55 人初選名單已於 5 月 11 日提交 FIFA，其中最令人興奮的是 <b>18 歲的 Ayyoub Bouaddi</b>（里爾），這位MID新星本季在法甲已展現出超齡的Match閱讀能力。最終 26 人名單將於 5 月 21 日公布，6 月 2 日前Confirm。</p>
+
+<p>摩洛哥的備戰計劃非常完整：5/22-25 訓練營 → 5/26 友誼賽 vs 蒲隆地 → 6/2 友誼賽 vs 馬達加斯加（馬拉喀什大球場）→ 飛往美國。<b>開幕戰 6/13 就碰巴西（MetLife Stadium）</b>，這是整個 C 組的定調之戰。</p>
+
+<p>核心武器是 <b>Achraf Hakimi</b>（PSG），這位右DEF的攻守兼備是世界級的；加上 <b>Sofyan Amrabat</b> 在MID的鐵肺覆蓋，以及 <b>Youssef En-Nesyri</b> 在禁區內的高空優勢。2022 年他們證明了防守可以贏得世界盃淘汰賽——2026 年他們有能力再做一次。</p>
+
+<h3>🏴󠁧󠁢󠁳󠁣󠁴󠁿 蘇格蘭：28 年的等待</h3>
+
+<p>蘇格蘭上一次參加世界盃是 1998 年法國世界盃。整整 <b>28 年</b>後，Steve Clarke 帶領這支Teams重返世界最高舞台。</p>
+
+<p>蘇格蘭的王牌是<b>紀律防守</b>——Clarke 的Teams不華麗但極難擊敗。資格賽以歐洲區穩定表現晉級，關鍵Player多在英超效力：<b>Scott McTominay</b>（曼聯 → 那不勒斯，本季在意甲表現亮眼）、<b>Andrew Robertson</b>（利物浦，賽季後離隊）、<b>John McGinn</b>（阿斯頓維拉Captain）。FWD線則依靠 <b>Che Adams</b>（拖連奴）和 <b>Lyndon Dykes</b> 的拼搶。</p>
+
+<p>Injuries方面，GK <b>Craig Gordon</b> 正從肩傷中恢復；DEF <b>Aaron Hickey</b>（布倫特福德）最近已復出上場 61  min，是重大利好。Clarke 的 55 人初選已提交，最終名單預計 5/22 公布。</p>
+
+<p>蘇格蘭的目標很明確：<b>打海地搶三分</b>，然後面對摩洛哥和巴西時爭取D局或爆冷。在 48 隊新制下，4 分可能就足以以最佳第三名晉級。</p>
+
+<h3>🇭🇹 海地：加勒比海的驕傲</h3>
+
+<p>海地是本屆世界盃最動人的故事之一。1974 年西德世界盃後，他們等了 <b>52 年</b>才重返世界舞台——也是繼古巴（1938）之後<b>第二支參加世界盃的加勒比海國家</b>。</p>
+
+<p>在法國教練 <b>Sébastien Migné</b> 的帶領下，海地以 10 場資格賽僅 2 敗的成績出線。陣中最亮眼的是桑德蘭FWD <b>Wilson Isidor</b>、狼隊MID <b>Jean-Ricner Bellegarde</b>，以及老將GK <b>Johny Placide</b>（巴斯蒂亞）。隊中大量Player效力歐美聯賽，僑民力量是海地足球的命脈。</p>
+
+<p>戰術上，Migné 採用 4-2-3-1 或 4-4-2 收縮防守，強調身體素質和直接反擊。他們不太可能擊敗巴西或摩洛哥，但<b>蘇格蘭是可以拼的對手</b>——如果海地能在首戰（6/13 vs 蘇格蘭）爆冷搶分，這個小組的局面就會完全打開。</p>
+
+<h3>Schedule與關鍵戰</h3>
+
+<ul>
+<li><b>6/13（五）</b>：巴西 vs 摩洛哥（MetLife Stadium, 紐約）、蘇格蘭 vs 海地（Gillette Stadium, 波士頓）</li>
+<li><b>6/19（四）</b>：摩洛哥 vs 蘇格蘭（Gillette Stadium, 波士頓）、海地 vs 巴西（Lincoln Financial Field, 費城）</li>
+<li><b>6/24（二）</b>：巴西 vs 蘇格蘭（Hard Rock Stadium, 邁阿密）、摩洛哥 vs 海地（Mercedes-Benz Stadium, 亞特蘭大）</li>
+</ul>
+
+<p><b>首輪巴西 vs 摩洛哥</b>是整個 C 組的震央。2022 年摩洛哥連續淘汰歐洲強隊的經驗，加上 Ancelotti 國際賽首戰的未知數，讓這場Match充滿變數。另一邊，<b>蘇格蘭 vs 海地</b>看似差距明顯，但海地的Player並不弱——如果蘇格蘭首戰失誤，他們的世界盃之旅可能在Group Stage就End。</p>
+
+<h3>Musharib Prediction</h3>
+
+<table style="width:100%;border-collapse:collapse;margin:12px 0">
+<tr style="background:#1a1a2e;color:#fff"><th style="padding:8px">Rank</th><th style="padding:8px">Teams</th><th style="padding:8px">PredictPoints</th><th style="padding:8px">Analysis</th></tr>
+<tr style="background:#f8f8f8"><td style="padding:8px">1</td><td style="padding:8px">🇧🇷 巴西</td><td style="padding:8px">7</td><td style="padding:8px">Injuries衝擊大但陣容深度仍是世界頂級，Ancelotti 的臨場調度是保障</td></tr>
+<tr><td style="padding:8px">2</td><td style="padding:8px">🇲🇦 摩洛哥</td><td style="padding:8px">6</td><td style="padding:8px">2022 經驗 + 新血注入，防守反擊仍是最難纏的對手。有能力首輪就給巴西下馬威</td></tr>
+<tr style="background:#f8f8f8"><td style="padding:8px">3</td><td style="padding:8px">🏴󠁧󠁢󠁳󠁣󠁴󠁿 蘇格蘭</td><td style="padding:8px">4</td><td style="padding:8px">紀律防守 + 英超經驗豐富的Player群。4 分有機會以最佳第三名晉級</td></tr>
+<tr><td style="padding:8px">4</td><td style="padding:8px">🇭🇹 海地</td><td style="padding:8px">1</td><td style="padding:8px">歷史性參賽就是最大的W利。但 Isidor 和 Bellegarde 有能力在單場爆冷</td></tr>
+</table>
+
+<p>C 組的懸念集中在<b>第二名的爭奪</b>。巴西即使Injuries滿營，依然擁有全組最強的Profile能力——Vinicius Jr + Endrick 的鋒線組合足以碾壓任何防線。但摩洛哥不是好惹的——他們在 2022 年已經證明，世界盃淘汰賽裡，紀律和團結可以擊敗天賦。</p>
+
+<p>如果你只看一場 C 組Match，就看 <b>6/13 巴西 vs 摩洛哥</b>——這場Match將決定整個小組的走向，也可能是本屆世界盃Group Stage階段最精彩的對決之一。</p>`,
+    tags:['小組Analysis','C組','巴西','摩洛哥','蘇格蘭','海地','世界盃','Vinicius Jr','Ancelotti','Hakimi','McTominay','Endrick']
+  },
+  {
+    id:15, cat:'Group Analysis', date:'2026-05-12', readTime:'8 min',
+    title:'倒數30天：F組前瞻——荷蘭追夢、日本巨殺、Gyökeres 帶瑞典重返世界盃',
+    desc:'F組是本屆最均衡的死亡組：荷蘭追逐隊史首冠、日本連斬英德後氣勢如虹、瑞典坐擁Gyökeres+Isak頂級鋒線、突尼西亞三連屆不甘陪襯。四隊實力接近，任何Rank組合都不意外。',
+    body:`<h3>F組：本屆最均衡的「隱形死亡組」</h3>
+
+<p>距離 2026 世界盃開幕僅剩 <b>30 天</b>。當所有人的目光聚焦在 C 組（巴西、摩洛哥）和 L 組（英格蘭、克羅埃西亞）的死亡組劇本時，<b>F 組</b>悄悄成為本屆最令人難以Predict的小組——四支Teams都有實力擊敗彼此，沒有絕對魚腩，也沒有穩拿出線權的霸主。</p>
+
+<table style="width:100%;border-collapse:collapse;margin:12px 0">
+<tr style="background:#1a1a2e;color:#fff"><th style="padding:8px">Teams</th><th style="padding:8px">FIFA Rank</th><th style="padding:8px">關鍵Player</th><th style="padding:8px">核心看點</th></tr>
+<tr style="background:#f8f8f8"><td style="padding:8px">🇳🇱 荷蘭</td><td style="padding:8px">第 7</td><td style="padding:8px">Van Dijk、Gakpo、Reijnders</td><td style="padding:8px">三屆亞軍追首冠，Xavi Simons ACL 報銷是最大打擊</td></tr>
+<tr><td style="padding:8px">🇯🇵 日本</td><td style="padding:8px">第 18</td><td style="padding:8px">久保建英、三笘薫、遠藤航</td><td style="padding:8px">亞洲最強軍團，2022 連殺德西後已非黑馬</td></tr>
+<tr style="background:#f8f8f8"><td style="padding:8px">🇸🇪 瑞典</td><td style="padding:8px">第 38</td><td style="padding:8px">Gyökeres、Isak、Elanga</td><td style="padding:8px">Potter 帶隊、雙神鋒壓陣，闊別 8 年重返世界盃</td></tr>
+<tr><td style="padding:8px">🇹🇳 突尼西亞</td><td style="padding:8px">第 44</td><td style="padding:8px">Khazri、Msakni</td><td style="padding:8px">三連屆但從未突破Group Stage，2022 曾擊敗法國</td></tr>
+</table>
+
+<h3>🇳🇱 荷蘭：三屆亞軍的無冠魔咒</h3>
+
+<p>荷蘭足球是世界盃永遠的悲劇英雄。1974、1978、2010 三度殺入Final卻三度空手而歸，這一次，Koeman 的橙衣軍團帶著「最完整的一代」再度出征。</p>
+
+<p>資格賽 8 場不敗（6 W 2 D）展現了穩定性，但 <b>Xavi Simons 在熱刺遭遇 ACL 斷裂確定缺席世界盃</b>，是對荷蘭創造力的沉重打擊。這位 23 歲的MID核心是 Koeman 戰術體系的十號位首選，他的缺席意味著 Reijnders 或 Frenkie de Jong 需要填補攻擊組織的空白。</p>
+
+<p><b>預計先發陣容（4-2-3-1）</b></p>
+<ul>
+<li><b>GK</b>：Verbruggen（布萊頓）</li>
+<li><b>DEF</b>：Dumfries（國際米蘭）、Van Dijk（利物浦）、De Vrij（國際米蘭）、Aké（曼城）</li>
+<li><b>MID</b>：De Jong（巴塞隆納）、Reijnders（曼城）</li>
+<li><b>攻擊</b>：Malen（羅馬）、Koopmeiners（尤文圖斯）、Gakpo（利物浦）</li>
+<li><b>FWD</b>：Brobbey（桑德蘭）</li>
+</ul>
+
+<p>好消息是 <b>Van Dijk</b> 狀態火熱——利物浦本季英超的穩固防守有很大一部分功勞歸於這位 34 歲的Captain。<b>Cody Gakpo</b> 在利物浦的靈活跑位和Goals能力，加上 Reijnders 在曼城練就的壓迫式MID踢法，讓荷蘭在中前場依然有足夠火力。</p>
+
+<h3>🇯🇵 日本：不再是黑馬的「巨人殺手」</h3>
+
+<p>2022 卡達世界盃Group Stage連續擊敗德國和西班牙的劇本，讓全世界重新認識日本足球。但那還只是序曲——<b>2026 年 3 月，日本在溫布利 1-0 擊敗英格蘭</b>，成為史上第一支在溫布利贏球的亞洲國家隊。</p>
+
+<p>森保一（Hajime Moriyasu）的Teams擁有歐洲頂級聯賽史上最強的日本Player群：</p>
+<ul>
+<li><b>久保建英</b>（皇家社會）：右路突破 + Goals，西甲本季貢獻雙位數GoalsAssists</li>
+<li><b>三笘薫</b>（布萊頓）：左路盤帶魔術師，英超最恐怖的 1v1 選手之一</li>
+<li><b>遠藤航</b>（利物浦）：MID掃蕩機器，但本季傷勢反覆，健康狀態是最大問號</li>
+<li><b>鎌田大地</b>（水晶宮）：攻擊MID新選項，歐會盃表現搶眼</li>
+</ul>
+
+<p>日本的壓迫體系在亞洲是頂級的，但世界盃的考驗不同——48 隊新制下最多需踢 8 場，體能管理是關鍵。2022 年日本在 16 強 PK 大戰敗給克羅埃西亞的心理陰影是否已經克服？F 組首戰就碰荷蘭，開局之戰的結果可能決定整個小組的走勢。</p>
+
+<h3>🇸🇪 瑞典：Gyökeres + Isak 的雙神鋒時代</h3>
+
+<p>瑞典闊別 <b>8 年</b>重返世界盃（上次是 2018 俄羅斯，2022 卡達未晉級），而且是以最戲劇化的方式——<b>Gyökeres #88  min絕殺波蘭</b>，替 Graham Potter 的Teams搶到最後一張入場券。</p>
+
+<p>Potter 從切爾西被解雇後轉戰國際賽場，帶來了英超的高強度壓迫體系。而他手上的牌非常好：</p>
+<ul>
+<li><b>Viktor Gyökeres</b>（兵工廠）：本季英超 + 歐冠合計Goals數位居前列，兵工廠的絕對主力FWD</li>
+<li><b>Alexander Isak</b>（利物浦）：轉會利物浦後持續高產，速度和終結力都是世界級</li>
+<li><b>Anthony Elanga</b>（紐卡索）：資格賽PlayoffGoals功臣，右路速度飛快</li>
+<li><b>Lucas Bergvall</b>（熱刺）：年僅 20 歲的MID指揮官，英超經驗正在快速累積</li>
+</ul>
+
+<p><b>Gyökeres + Isak</b> 是本屆世界盃最恐怖的鋒線搭檔之一——兩人合計轉會費超過 2 億歐元，本季各項賽事合計Goals超過 20 球。如果 Potter 能讓兩人同時上場並找到化學反應，瑞典有能力擊敗任何對手。</p>
+
+<p>隱憂是 Gyökeres 近期有肌肉問題缺席了部分國家隊集訓，能否在世界盃前恢復到 100% 是關鍵。</p>
+
+<h3>🇹🇳 突尼西亞：三連屆的驕傲與瓶頸</h3>
+
+<p>突尼西亞連續三屆出席世界盃（2018、2022、2026），是北非足球的穩定代表。2022 年Group Stage <b>1-0 擊敗法國</b>是他們的高光時刻——儘管法國當時已確定出線而進行大輪換，但突尼西亞展現出的戰術紀律和防守韌性是真實的。</p>
+
+<p>問題在於<b>持續性</b>：突尼西亞從未在世界盃Group Stage中晉級。三場Match的容錯率太低，他們往往在打出一場好球後，接下來就因為進攻火力不足而功虧一簣。F 組的對手實力普遍高於 2022 年的 D 組（法國、丹麥、澳洲），突尼西亞要突圍難度更大。</p>
+
+<h3>Schedule與關鍵戰</h3>
+
+<p>F 組Match橫跨美國與墨西哥：</p>
+<ul>
+<li><b>6/14（六）</b>：荷蘭 vs 日本（阿靈頓 AT&T Stadium）、瑞典 vs 突尼西亞（蒙特雷 Estadio BBVA）</li>
+<li><b>6/20（五）</b>：荷蘭 vs 瑞典（休士頓 NRG Stadium）、突尼西亞 vs 日本（蒙特雷 Estadio BBVA）</li>
+<li><b>6/25（三）</b>：日本 vs 瑞典（阿靈頓 AT&T Stadium）、突尼西亞 vs 荷蘭（堪薩斯城 Arrowhead Stadium）</li>
+</ul>
+
+<p><b>首輪荷蘭 vs 日本</b>是整個 F 組的定調之戰。2022 年日本曾在Group Stage擊敗德國和西班牙這兩支歐洲頂級Teams——如果他們能在阿靈頓Copy奇蹟，整個 F 組的出線形勢就會大洗牌。而<b>末輪日本 vs 瑞典</b>很可能成為事實上的「出線生死戰」——兩支Teams都在爭奪第二甚至最佳第三的名額。</p>
+
+<h3>Musharib Prediction</h3>
+
+<table style="width:100%;border-collapse:collapse;margin:12px 0">
+<tr style="background:#1a1a2e;color:#fff"><th style="padding:8px">Rank</th><th style="padding:8px">Teams</th><th style="padding:8px">PredictPoints</th><th style="padding:8px">Analysis</th></tr>
+<tr style="background:#f8f8f8"><td style="padding:8px">1</td><td style="padding:8px">🇳🇱 荷蘭</td><td style="padding:8px">7</td><td style="padding:8px">整體實力最強，但首戰對日本可能丟分。Xavi Simons 缺席削弱創造力，小組頭名不穩</td></tr>
+<tr><td style="padding:8px">2</td><td style="padding:8px">🇯🇵 日本</td><td style="padding:8px">5</td><td style="padding:8px">壓迫體系成熟、歐洲Player比例史上最高。與瑞典的末輪對決是關鍵</td></tr>
+<tr style="background:#f8f8f8"><td style="padding:8px">3</td><td style="padding:8px">🇸🇪 瑞典</td><td style="padding:8px">4</td><td style="padding:8px">Gyökeres + Isak 火力足以贏任何對手，但整體防守穩定性是問號。最佳第三名候選</td></tr>
+<tr><td style="padding:8px">4</td><td style="padding:8px">🇹🇳 突尼西亞</td><td style="padding:8px">1</td><td style="padding:8px">防守韌性有餘、進攻火力不足。要突圍需要奇蹟</td></tr>
+</table>
+
+<p>48 隊新制下，<b>F 組第三名拿到 4 分就幾乎篤定以最佳第三名晉級</b>。這意味著瑞典即使只拿到 1 W 1 D（4 分），也有很高機率進入 32 強。F 組的殘酷之處在於：三支強隊都有出線實力，但只有兩個直接晉級名額——必有一隊要賭最佳第三名的命運。</p>
+
+<p>台灣球迷特別關注的<b>日本</b>：久保建英和三笘薫的雙翼是 F 組最具觀賞性的攻擊組合之一。如果遠藤航能健康出賽，日本的MID壓迫 + 兩翼突破的戰術體系，足以在首戰就給荷蘭製造巨大麻煩。6/14 的荷蘭 vs 日本，會是整個Group Stage階段最值得熬夜看的Match之一。</p>`,
+    tags:['小組Analysis','F組','荷蘭','日本','瑞典','突尼西亞','世界盃','Van Dijk','久保建英','Gyökeres','Isak','三笘薫']
+  },
+  {
+    id:14, cat:'社群觀察', date:'2026-05-11', readTime:'5 min',
+    tournament:'all',
+    title:'Musharib Arena第三週戰報：148 票聚焦歐冠Final與英超保級白熱化',
+    desc:'第三週Arena累積 6 題、148 票、52 則留言。歐冠半Final次回合燃爆全場，PSG vs 兵工廠Final對陣確定後的Predict題「分裂指數 92」創下新高。',
+    body:`<h3>📊 第三週Arena速覽</h3><p>5/4 至 5/10 第三週，Arena持續穩定運作：<b>6 題、148 票、52 則留言</b>。與上週（179 票）相比票數略降，但留言量從 38 衝到 52 再創新高，代表球迷不只投票，更願意表態。</p><p>本週主題橫跨<b>歐冠半Final次回合</b>（兵工廠 vs 馬競、拜仁 vs PSG）與<b>英超第 35-36 輪</b>，歐冠Final對陣確定後的Predict題成為全週最分裂議題。</p>
+
+<h3>🔥 最Popular TOP 3：球迷最有話講的議題</h3>
+
+<p><b>1. 拜仁Home迎 PSG，能逆轉 5-4 落後晉級嗎？</b>（出題 5/6 · 44 票）</p><ul><li>拜仁安聯魔咒護身，Home逆轉晉級 🔴 — <b>21 票（48%）</b></li><li>PSG 衛冕冠軍底氣十足，Away守住 🔵 — 10 票（23%）</li><li>加時才能分WL ⏳ — 3 票（7%）</li><li>又是一場Goals大戰，誰先崩誰輸 🔥 — 10 票（23%）</li></ul><p>全週最Popular題。48% 押拜仁Home逆轉，但最終拜仁 1-1 PSG、總Score 5-6 被淘汰。<b>將近一半球迷的信仰落空</b>，繼第二週「拜仁 + 兵工廠」夢碎後，拜仁再次成為球迷集體錯判的主角。</p>
+
+<p><b>2. 兵工廠Home迎戰馬競，誰能挺進布達佩斯Final？</b>（出題 5/5 · 41 票）</p><ul><li>兵工廠Home全W延續，2-0 以上晉級 🔴 — <b>22 票（54%）</b></li><li>馬競 Simeone 鐵血防守拖入點球 🇪🇸 — 5 票（12%）</li><li>兵工廠險W，1-0 總Score晉級 ⚖️ — 6 票（15%）</li><li>馬競Home那場已打好基礎，總Score淘汰兵工廠 🏴 — 8 票（20%）</li></ul><p>54% 押兵工廠大W晉級，最終兵工廠 1-0 馬競、總Score 2-1 挺進Final，雖不是大W但主流派方向正確。</p>
+
+<p><b>3. 英超第 35 輪：切爾西 vs 諾丁漢森林</b>（出題 5/4 · 22 票）</p><ul><li>切爾西Home復甦，2-0 或以上大W 🔵 — <b>11 票（50%）</b></li><li>冷門！森林延續Away佳績 🌳 — 1 票（5%）</li><li>Goals大戰，雙方各有破門 🔥 — 4 票（18%）</li><li>悶戰收場，0-0 或 1-0 小Score 😴 — 6 票（27%）</li></ul>
+
+<h3>⚔️ 最分裂 TOP 3：球迷吵翻天的題</h3>
+
+<p><b>1. 歐冠Final：PSG vs 兵工廠，你看好誰？</b>（出題 5/8 · 分裂指數 92）</p><p>四個選項得票 3 / 5 / 2 / 4 — 主流選項僅拿 36%（PSG 衛冕），創下Arena開站以來<b>最分裂紀錄</b>。歐冠Final尚未開打，但球迷的分歧已經白熱化。</p>
+
+<p><b>2. 拜仁 vs PSG 半Final次回合</b>（出題 5/6 · 分裂指數 85）</p><p>主流派 48% 押拜仁逆轉，其餘三個選項分庭抗禮。拜仁迷的信仰票依然頑強。</p>
+
+<p><b>3. 利物浦 vs 切爾西（英超第 36 輪）</b>（出題 5/9 · 分裂指數 85）</p><p>50% 押利物浦Home取W，但實際結果 1-1 D手 — 少數派（D局 21%）笑到最後。</p>
+
+<h3>🤝 最一致 TOP 3：壓倒性多數的題</h3>
+
+<p><b>1. 兵工廠晉級歐冠Final</b>（出題 5/5 · 54% 押兵工廠大W）</p><p>超過半數押兵工廠，而最終兵工廠確實晉級。方向一致，幅度不同。</p>
+
+<p><b>2. 西漢姆 vs 兵工廠</b>（出題 5/10 · 54% 押兵工廠客W）</p><p>保級隊 vs 爭冠隊，球迷看法相當一致。最終 0-1 兵工廠小W，主流派判斷正確。</p>
+
+<p><b>3. 切爾西 vs 森林</b>（出題 5/4 · 50% 押切爾西大W）</p><p>半數押藍軍，但分裂指數也有 83，代表仍有不少人不買帳。</p>
+
+<h3>💬 神留言精選 TOP 5</h3>
+
+<ol><li><b>足球宅27</b>（5/4 切爾西 vs 森林題）<br>站「切爾西Home復甦」：「齁西」<br><i>—— 一個字（疑似台語「好西」）就表達了對切爾西的感情，簡潔暴力。</i></li><li><b>路人甲54</b>（5/4）<br>站「切爾西Home復甦」：「藍軍都懶得認識對手 下去吧」<br><i>—— 切爾西球迷的傲氣，雖然本季實力不一定撐得起這句話。</i></li><li><b>Offsides線70</b>（5/4）<br>站「Goals大戰」：「軟腳吧藍衫軍」<br><i>—— 直接開嗆切爾西的反向留言，讓留言區火花四射。</i></li><li><b>Sub中98</b>（5/4）<br>站「切爾西Home復甦」：「說誰鼠輩 狂妄小兒」<br><i>—— 疑似在回嗆其他留言，武俠小說式的語氣讓人噴飯。</i></li><li><b>看球狼70</b>（5/4）<br>站「Goals大戰」：「藍軍鼠輩」<br><i>—— 反切爾西陣營的代表作，跟樓上形成完美對仗。</i></li></ol>
+
+<p>本週留言區最大看點是<b>切爾西 vs 森林那題的「藍軍內戰」</b>。切爾西擁護者與反對者在同一題下互嗆，語氣從傲氣到武俠風格都有，是三週以來最有娛樂性的留言串。</p>
+
+<h3>下週預告：Final倒數 + 英超收官</h3>
+
+<p>5/30 歐冠Final PSG vs 兵工廠持續升溫，英超最後 2 輪的爭冠、保級戰也將達到高潮。TOT vs LEE 今晚（5/11）23:00 開踢，保級局勢可能在本輪底定。Arena會Continue跟著熱點出題。</p>
+
+<h3>感謝參戰的你</h3><p>148 票、52 則留言 — 第三週的Arena社群互動再創新高。每一票都是你的立場，每則留言都讓討論更精彩。下週見。</p>`,
+  },
+  {
+    id:13, cat:'球星聚焦', date:'2026-05-09', readTime:'8 min',
+    title:'倒數32天：Mbappé 的矛盾之路 — 本季43球卻被4000萬人「請走」，他能帶法國重返巔峰嗎？',
+    desc:'皇馬射手王、#MbappeOut 4000萬連署主角、世界盃衛冕亞軍核心 — Kylian Mbappé 在爭議中迎來第三屆世界盃。I 組（法國、塞內加爾、挪威、伊拉克）看似輕鬆，但場外風暴才是最大敵人。',
+    body:`<h3>43球與4000萬份連署：本季最矛盾的球星</h3><p>距離 2026 世界盃開幕僅剩 32 天，法國隊最大的懸念不在對手，而在自己人。<b>Kylian Mbappé</b> 本季為皇家馬德里與法國國家隊合計打進 43 球，La Liga 24 球穩居Top Scorers前列、歐冠更以 15 球成為本季賽事神射手，是隊內毫無疑問的頭號得分手。</p><p>但數據與風暴並存。5 月初，Mbappé 因大腿傷勢缺陣，卻被拍到在義大利薩丁尼亞島的遊艇上與女演員 Ester Expósito 共度時光。照片一出，球迷怒火瞬間引爆——一份 <b>#MbappeOut</b> 線上連署在短短數天內突破 <b>4000 萬人簽名</b>，成為足壇史上最大規模的球迷請願之一。</p><p>皇馬主帥 Álvaro Arbeloa 在記者會上試圖降溫：「受傷Player的休息計畫由醫療團隊監督，私人TimePlayer可以做任何他認為合適的事。」但球迷不買帳——皇馬本季 La Liga 落後巴塞隆納屈居第二、歐冠也早早出局，賽季無冠幾成定局。身為頂薪球星，Mbappé 成了球迷宣洩不滿的最大出口。</p>
+
+<h3>2022 Final帽子戲法的男人</h3><p>把Time拉回 2022 年 12 月 18 日，卡達盧塞爾體育場。法國在世界盃Final面對阿根廷，0-2 落後了整整 80  min，所有人都以為MatchEnd了。然後 Mbappé 在#80  min用點球撕開缺口、僅 1  min後一腳凌空抽射再入一球，把Match硬生生扳成 2-2。加時賽他再進一球Done帽子戲法，成為<b>繼 1966 年的 Geoff Hurst 之後，第二位在世界盃Final上演帽子戲法的Player</b>。</p><p>儘管法國最終在 PK 大戰中不敵阿根廷（2-4），那場Final讓全世界記住了一件事：<b>Mbappé 在最大的舞台上，絕不會消失。</b></p>
+
+<h3>I 組前瞻：法國、塞內加爾、挪威、伊拉克</h3><p>2026 世界盃的 I 組對法國來說看似順利。</p><table style="width:100%;border-collapse:collapse;margin:12px 0"><tr style="background:#1a1a2e;color:#fff"><th style="padding:8px">Teams</th><th style="padding:8px">FIFA Rank</th><th style="padding:8px">關鍵Player</th><th style="padding:8px">看點</th></tr><tr style="background:#f8f8f8"><td style="padding:8px">🇫🇷 法國</td><td style="padding:8px">第 1</td><td style="padding:8px">Mbappé、Dembélé、Olise</td><td style="padding:8px">2018 冠軍、2022 亞軍，三屆元老 Mbappé 領軍</td></tr><tr><td style="padding:8px">🇸🇳 塞內加爾</td><td style="padding:8px">第 14</td><td style="padding:8px">Sadio Mané</td><td style="padding:8px">2022 非洲盃冠軍底蘊猶在，非洲最穩定勁旅</td></tr><tr><td style="padding:8px">🇳🇴 挪威</td><td style="padding:8px">第 32</td><td style="padding:8px">Haaland、Ødegaard</td><td style="padding:8px">Haaland 的第一屆世界盃！挪威闊別 28 年重返大舞台</td></tr><tr><td style="padding:8px">🇮🇶 伊拉克</td><td style="padding:8px">第 57</td><td style="padding:8px">Mohanad Ali</td><td style="padding:8px">亞洲資格賽黑馬，首次重返世界盃以來最好成績</td></tr></table><p>法國首戰 <b>6/16 vs 塞內加爾</b>，次戰對伊拉克，末戰對挪威。紙面上法國小組出線毫無懸念，但 Haaland  leading the charge的挪威絕對不好對付——英超金靴搭配 Ødegaard 的創造力，這將是 I 組最值得期待的對決。</p>
+
+<h3>法國陣容：深度依然恐怖</h3><p>Deschamps 必須在 <b>5 月 11 日前</b>向 FIFA 提交 55 人擴大名單，<b>6 月 1 日前</b>交出最終 26 人。儘管 Hugo Ekitike（利物浦）因阿基里斯腱斷裂確定缺席，法國的陣容深度依然是所有參賽國中最令人嫉妒的：</p><p><b>預計先發陣容（4-2-3-1）</b></p><ul><li><b>GK</b>：Mike Maignan（AC 米蘭）</li><li><b>DEF</b>：Theo Hernández（Al-Hilal）、William Saliba（兵工廠）、Dayot Upamecano（拜仁）、Jules Koundé（巴塞隆納）</li><li><b>MID</b>：Aurélien Tchouaméni（皇家馬德里）、Eduardo Camavinga（皇家馬德里）</li><li><b>攻擊</b>：Ousmane Dembélé（PSG，2025 金球獎得主）、Michael Olise（拜仁）、Bradley Barcola（PSG）</li><li><b>FWD</b>：Kylian Mbappé（皇家馬德里）</li></ul><p>這套陣容最恐怖的地方在於<b>Sub席</b>——Marcus Thuram（國際米蘭）、Randal Kolo Muani（PSG）、Rayan Cherki（曼城）、Youssouf Fofana（AC 米蘭）隨時都能改變Match。法國人常說「即使少了一個 Mbappé，我們還有三個替代方案」——這在其他國家隊是不可想像的奢侈。</p>
+
+<h3>場外風暴才是最大敵人</h3><p>法國隊在世界盃前最大的隱憂從來不是對手，而是<b>更衣室</b>。2010 年南非世界盃的「巴士罷工」事件、2022 年半Final前的「Mbappé vs Giroud」傳聞——法國隊的內部矛盾史不W枚舉。</p><p>這次 #MbappeOut 風暴的影響層面更廣。Mbappé 是法國隊的絕對核心和Captain候選人，但他在皇馬的爭議會不會帶進國家隊更衣室？Deschamps 能不能在 6 月集訓時把所有人的注意力拉回足球本身？</p><p>好消息是：<b>Mbappé 在國家隊的紀錄幾乎無可挑剔</b>。2018 年 19 歲捧杯、2022 年Final帽子戲法——在藍衣戰袍下的他，永遠是不同檔次的存在。他在皇馬的爭議或許會在集訓首日成為記者們的話題，但一旦MatchStart，27 歲的 Mbappé 會用行動讓所有噪音閉嘴。</p>
+
+<h3>第三屆世界盃：成就傳奇的最後一塊拼圖</h3><p>如果法國在 2026 年奪冠，Mbappé 將成為：</p><ul><li>史上最年輕的<b>兩屆世界盃冠軍</b>（27 歲，2018 + 2026）</li><li>三屆世界盃都進入Final的極少數Player之一</li><li>法國隊史上無可爭議的最偉大Player（超越 Zidane）</li></ul><p>這就是 Mbappé 的矛盾之處：<b>在俱樂部被超過 4000 萬人連署嫌棄，在國家隊卻是 6700 萬法國人的希望</b>。7 月 19 日紐約 MetLife Stadium 的Final之夜，我們或許會見證足球史上最戲劇性的救贖故事——又或者，場外的風暴最終吞噬了場內的天才。</p><p>距離開幕 32 天。時鐘滴答作響。</p>`,
+    tags:['球星聚焦','Mbappé','法國','世界盃','I組','皇馬','#MbappeOut','Dembélé','Olise','Haaland']
+  },
+  {
+    id:12, cat:'規則解析', date:'2026-05-08', readTime:'8 min',
+    title:'倒數33天：48 隊新制完整圖解 — 12 組怎麼分？32 強晉級規則一次搞懂',
+    desc:'2026 世界盃首次擴軍到 48 隊、104 場Match、橫跨美加墨 16 城。新增的「32 強」是什麼？8 個最佳第三名怎麼比？這篇把整套賽制拆給你看。',
+    body:`<h3>為什麼 2026 世界盃Match變這麼多？</h3><p>距離 6 月 11 日開幕僅剩 33 天，2026 世界盃將寫下多項紀錄：<b>48 支Teams、104 場Match、39 天賽期、橫跨美加墨 3 國 16 座球場</b>。比起 2022 卡達世界盃的 32 隊 64 場，整整多出 16 隊與 40 場Match。</p><p>FIFA 把參賽隊伍從 32 擴到 48，背後邏輯是讓More區域有機會（亞洲席次從 4.5 增至 8.5、非洲從 5 增至 9.5、中北美從 3.5 增至 6.5），同時把世界盃變成一個「更長、更分散、更難掉以輕心」的賽事。但對球迷來說最現實的問題是：<b>新制怎麼跑？小組第三也能晉級是真的嗎？</b>這篇一次拆給你看。</p>
+
+<h3>第一步：12 組分組賽（6/11–6/27）</h3><p>48 隊抽籤分為 <b>A 到 L 共 12 個小組</b>，每組 4 隊。Group Stage採單循環制，每隊打 3 場，總共產出 <b>72 場Group Stage</b>。Final圈最終抽籤已於 2025 年 12 月 5 日Done，三個主辦國分別坐鎮 A、B、D 組：</p><ul><li><b>A 組（墨西哥 leading the charge）</b>：墨西哥、南非、韓國、捷克 — 6/11 開幕戰墨西哥城阿茲特克球場由墨西哥對南非揭幕</li><li><b>B 組（加拿大 leading the charge）</b>：加拿大、瑞士、卡達、波黑</li><li><b>D 組（美國 leading the charge）</b>：美國、巴拉圭、澳洲、土耳其</li></ul><p>Group Stage從 6 月 11 日開打到 <b>6 月 27 日</b>，總計 17 天。每組第一輪賽事在開幕後 5 天內All踢完，第三輪則安排同組同天同時開賽（避免默契球）。</p>
+
+<h3>第二步：晉級新增「32 強」這一輪</h3><p>這是 2026 世界盃最大的結構性改變。32 隊舊制裡，Group StageEnd後 16 強直接登場；但 48 隊新制下，Group Stage會產生 <b>32 支</b>晉級Teams，多了一輪「Round of 32」（32 強）：</p><ul><li><b>12 個小組第一</b>：12 隊直接晉級</li><li><b>12 個小組第二</b>：12 隊直接晉級</li><li><b>8 個「最佳第三名」</b>：12 個小組第三裡的「成績最好的 8 隊」晉級，剩下 4 隊回家</li></ul><p>合計 32 隊進入淘汰賽。這意味著<b>小組第三也有 67% 機率能晉級</b>（8 個名額 / 12 個第三名），對小Teams來說等於多一張保險牌；但對強權來說也是警訊 — 拿第三能不能進，要看其他組的「第三名」表現得多好。</p>
+
+<h3>關鍵：8 個「最佳第三名」怎麼比？</h3><p>這是球迷最容易卡住的地方。12 個小組第三名彼此 <b>從未交手</b>（不同組），所以 head-to-head 不適用，FIFA 改用以下 5 階段排序，按順序往下比：</p><ol><li><b>Points</b>（贏 3 分、D 1 分、L 0 分）— 通常拿到 4 分（1 W 1 D）就「幾乎篤定晉級」、3 分（1 W 2 L）則要看其他組的同名次Teams臉色</li><li><b>淨W球</b>（總Goals減總Conceded）</li><li><b>Goals數</b>（總Goals，越多越好）</li><li><b>Teams行為分</b>（紅Yellow Cards數，俗稱「公D競賽分」）</li><li><b>FIFA 世界Rank</b>（最後手段）</li></ol><p>萬一所有條件都打D（理論上極罕見），就抽籤決定。歷屆數據Show，4 分的小組第三隊伍幾乎 100% 晉級；3 分要進就得有大量Goals或極佳淨W球。所以即使是死亡之組的弱旅，<b>「不要大敗」是首要原則</b> — 只要保住淨W球和Goals數，第三名晉級之路就還有戲。</p>
+
+<h3>淘汰賽結構：32 → 16 → 8 → 4 → Final</h3><p>32 強之後就回歸傳統的單敗淘汰。整個淘汰階段從 <b>6 月 28 日</b>開打，到 <b>7 月 19 日</b>布幕落下，共 22 天打完 32 場Match：</p><ul><li><b>32 強（Round of 32）</b>：6/28 起，16 場單敗淘汰</li><li><b>16 強（Round of 16）</b>：7/4 起在休士頓和費城揭幕，8 場</li><li><b>8 強（Quarter-finals）</b>：7/9–7/11，4 場</li><li><b>4 強（Semi-finals）</b>：兩場</li><li><b>季軍戰</b>：1 場</li><li><b>Final</b>：7/19 紐約/紐澤西 MetLife Stadium</li></ul><p>對Player體能來說最殘酷的是：<b>從小組第一場到Final，最多需要踢 8 場Match</b>（Group Stage 3 + 淘汰賽 5），比 32 隊舊制多出 1 場。再加上北美夏季氣溫動輒 35°C 以上（達拉斯、邁阿密都是高熱區），體能管理會是奪冠的隱形門檻。</p>
+
+<h3>三國 16 球場怎麼分？</h3><p>主辦三國共 16 座球場，但Match分配差距懸殊：</p><ul><li><b>美國 — 11 座球場、78 場Match</b>：包含<b>所有 8 強起的淘汰賽</b>。AT&amp;T Stadium（達拉斯阿靈頓）以 9 場最多；MetLife Stadium（紐約/紐澤西）承辦Final；SoFi Stadium（洛杉磯）和 Hard Rock Stadium（邁阿密）等都是焦點戰場</li><li><b>墨西哥 — 3 座球場、13 場Match</b>：墨西哥城 Estadio Azteca（傳奇阿茲特克）承辦開幕戰、Estadio Akron（瓜達拉哈拉）、Estadio BBVA（蒙特雷）</li><li><b>加拿大 — 2 座球場、13 場Match</b>：BMO Field（多倫多）、BC Place（溫哥華）— 都是相對涼爽的場地，是歐洲Teams最歡迎的氣候</li></ul><p>這個分配讓<b>美國等於是「準東道主」</b> — 所有後段淘汰賽都在美國境內，球迷如果想朝聖Final必須飛紐約 / 紐澤西。墨西哥則拿下開幕戰主辦權保住歷史榮光（Estadio Azteca 是史上唯一辦過兩屆世界盃Final的球場：1970、1986）。</p>
+
+<h3>關鍵日期一覽</h3><ul><li><b>6/11（四）</b>：開幕戰 — 墨西哥 vs 南非（A 組）@ Estadio Azteca</li><li><b>6/11–6/27</b>：Group Stage（72 場）</li><li><b>6/28</b>：32 強第一日</li><li><b>7/4–7/5</b>：16 強</li><li><b>7/9–7/11</b>：8 強</li><li><b>7/14–7/15</b>：4 強</li><li><b>7/18</b>：季軍戰</li><li><b>7/19（日）</b>：Final @ MetLife Stadium</li></ul>
+
+<h3>給台灣球迷的看點</h3><p>新制下幾個值得鎖定的劇情：</p><ul><li><b>韓國（A 組）</b>：跟墨西哥同組，能否Copy 2022 卡達 16 強奇蹟？開幕場直接同主辦國對決，氣氛將是頂級</li><li><b>日本</b>：本屆是 8 個最佳第三名制度的最大受益者之一 — 即使死亡之組第三也有出線希望</li><li><b>美國 vs 土耳其（D 組）</b>：6 月 25 日的小組末輪很可能就是 D 組頭名爭奪戰，Pulisic vs Arda Güler 是焦點對決</li><li><b>Injuries潮影響</b>：見<a href="#article-9">前一篇〈倒數49天：史上最嚴重的世界盃賽前Injuries潮〉</a> — 巴西 / 西班牙 / 法國的命運很大一部分由復健進度決定</li></ul>
+
+<h3>結語：33 天倒數，新制的學習曲線</h3><p>48 隊新制最大的改變不只是「Match變多」，而是<b>容錯率更高</b>。小組第三也能進、淨W球比Goals更重要、後段淘汰賽全在美國 — 整個賽制把世界盃從「一場仗」變成「一場馬拉松」。對台灣球迷來說，這代表夜夜有球看：開幕到Final 39 天，D均每天 2.7 場，比 2022 卡達世界盃多 40% 觀賽量。</p><p>Musharib會ContinueUpdate分組Analysis、Injuries情報、奪冠賠率變化。下一篇預定深入 F 組（西班牙衛冕之路），Arena也會跟著熱點出題 — 看看你能不能押中今年的黑馬。</p>`
+  },
+  {
+    id:11, cat:'社群觀察', date:'2026-05-05', readTime:'6 min',
+    tournament:'all',  // 'all' = 三個賽事頁都Show
+    title:'Musharib Arena第二週戰報：179 票見證歐冠Semi-final最大驚奇',
+    desc:'第二週Arena累積 7 題、179 票、38 則留言 — 票數比首週翻一倍多。歐冠Semi-final票投最看好的「拜仁+兵工廠」結果一半夢碎，神留言「登能兒」也意外爆紅。',
+    body:`<h3>📊 第二週Arena速覽</h3><p>4/28 至 5/4 第二週，Arena運作明顯升溫：<b>7 題、179 票、38 則留言</b> — 票數比首週的 96 票翻了將近一倍，留言量也從 15 衝到 38。樣本量起來了，意見光譜也變得有趣多了。</p><p>本週主題集中在<b>歐冠Semi-final</b>：4/28 Predict雙線晉級、4/29 兵工廠客戰馬競、4/30 PSG 5-4 拜仁神劇場、5/1 Eze 點球爭議。週末轉戰英超，5/3 雙紅會、5/4 切爾西保位戰。</p><h3>🔥 最Popular TOP 3：球迷最有話講的議題</h3><p><b>1. 歐冠Semi-final：哪兩隊進Final？</b>（出題 4/28 · 59 票）</p><ul><li>PSG + 兵工廠 🇫🇷🏴 — 15 票（25%）<b> ✓ 結果正解</b></li><li>拜仁 + 馬競 🇩🇪🇪🇸 — 19 票（32%）</li><li>PSG + 馬競 🇫🇷🇪🇸 — 1 票（2%）</li><li>拜仁 + 兵工廠 🇩🇪🏴 — <b>24 票（41%）</b> ❌ 拜仁出局</li></ul><p>本週最熱題，也最殘酷。<b>41% 投給「拜仁 + 兵工廠」</b>是票數最多的選項，但最終 PSG 5/6 Away 1-1 拜仁、總比 6-5 晉級，<b>最看好的拜仁夢碎</b>。實際正解 PSG + 兵工廠只有 15 票（25%）押中，今天（5/7）猜中的 +20 XP 自動發。</p><p><b>2. 歐冠Semi-final第二場：馬競Home迎戰兵工廠</b>（出題 4/29 · 46 票）</p><ul><li>兵工廠League Phase全W，Away也能拿下 🔫 — <b>17 票（37%）</b></li><li>馬競Home魔咒護身，2-1 取W 🇪🇸 — 8 票（17%）</li><li>1-1 D手，兩隊把一切留到次回合 ⚖️ — 6 票（13%）</li><li>馬競 Simeone 鐵血防守，0-1 防到底 🛡️ — 15 票（33%）</li></ul><p>實際結果首回合 1-1。13% 押D的少數派笑到最後，但票More的「兵工廠拿下」跟「馬競 0-1」都猜錯。Simeone 的馬競確實沒讓兵工廠在馬德里贏，但也沒守住，這場是「票分最散卻全錯」的最佳示範。</p><p><b>3. 九球史詩！PSG 5-4 拜仁，哪個Goals最讓你起雞皮疙瘩？</b>（出題 4/30 · 37 票）</p><ul><li>Dembélé Profile秀帽子戲法 ⚽⚽⚽ — 7 票（19%）</li><li>Kane 點球 + 補時頭槌的雙響炮 🎯 — 5 票（14%）</li><li>Olise 41' 世界級Goal，金球候選人水準 ✨ — <b>16 票（43%）</b></li><li>Dembélé 終場前 89' 致W球，整場最 dramatic 的一刻 🔥 — 9 票（24%）</li></ul><p>九球大戰裡，<b>Olise 第 41  min的世界級Goal拿下 43% 球迷的票</b>，壓過 Dembélé 的帽子戲法跟致W球。一名拜仁Player在 PSG 整場狂歡裡搶下「最美一球」，是本週最反直覺的票選結果之一。</p><h3>⚔️ 最分裂 TOP 3：球迷吵翻天的題</h3><p>分裂指數越高代表選項越接近均勻分布，最高 100 分。</p><p><b>1. 馬競 vs 兵工廠 SF1（出題 4/29 · 分裂指數 90）</b></p><p>四個選項分別拿到 17 / 8 / 6 / 15 票 — 主流派只有 37%，三股勢力（兵工廠贏 / 馬競贏 / D手）都有不少擁護者。歐冠Semi-final就是會這樣 — 沒有人有壓倒性把握。</p><p><b>2. 九球史詩最美一球（出題 4/30 · 分裂指數 89）</b></p><p>4 個Goals選項分散在 7 / 5 / 16 / 9。Olise 那球（43%）勉強壓過其他三個，但沒有壓倒性 — 一場 5-4 的Match本來就難挑出單一最佳。</p><p><b>3. 歐冠Semi-final雙線Predict（出題 4/28 · 分裂指數 86）</b></p><p>15 / 19 / 1 / 24 — 三個合理選項票數接近，只有 PSG + 馬競這個「最不被看好」的組合被冷落。結果偏偏 PSG 進、馬競不進，<b>大家錯得一致</b>。</p><h3>🤝 最一致 TOP 3：壓倒性多數的題</h3><p><b>1. VAR 該不該推翻兵工廠第三個點球？</b>（出題 5/1 · 「正確判決」70%）</p><ul><li>正確判決！Eze 在接觸前就Start倒了 ✅ — <b>7 票（70%）</b></li><li>誤判！明顯就有接觸，VAR 不該介入 ❌ — 2 票（20%）</li><li>讓裁判場上判斷就好，VAR 干涉太多 🤷 — 1 票（10%）</li></ul><p>馬德里之戰裁判 Danny Makkelie 場上先判點球、VAR 介入後撤銷，引發熱議。但 70% 球迷覺得這是<b>正確判決</b> — Eze 在被接觸前就Start倒地。樣本只有 10 票偏少，但意見很集中。</p><p><b>2. Dembélé 是世界前三Player嗎？</b>（出題 5/2 · 「前五但不到前三」67%）</p><p>身為 2025 年金球獎得主，Dembélé 在歐冠Continue火熱。但球迷理性派占多數 — 67% 認為他「前五但不到前三」，Haaland 跟 Vinícius 還是更強。樣本只有 3 票，意見不算可靠但風向明顯。</p><p><b>3. 英超雙紅會：曼聯 vs 利物浦</b>（出題 5/3 · 50% / 50%）</p><p>樣本太小（2 票），算不上「一致」。但雙紅會永遠都是這種「票分一半」的局面 — 球迷情感分裂太深。</p><h3>💬 神留言精選 TOP 5</h3><p>本週留言量比首週翻倍，「登能兒」這個 Dembélé 的台式音譯諧音爆紅，留言裡輪流出現:</p><ol><li><b>足球宅49</b>（2 ❤️，4/28 SF Predict題）<br>站「拜仁 + 馬競 🇩🇪🇪🇸」：「@看球狼60 登能兒」<br><i>—— 2 個讚拿下全週最高讚。把 Dembélé 直接諧音成「登能兒」，後續還有人接力玩這梗，像是在嗆「樓上看球狼60覺得 Dembélé 厲害？嘿嘿，登能兒啦」。</i></li><li><b>沒C</b>（1 ❤️，4/28 SF Predict題）<br>站「拜仁 + 兵工廠 🇩🇪🏴」：「拜仁第一」<br><i>—— 簡潔到極致的拜仁信仰宣言。雖然這個Predict最終Defeat了，但那份信念值 1 個讚。</i></li><li><b>Offsides線70</b>（4/28 SF Predict題）<br>站「拜仁 + 馬競 🇩🇪🇪🇸」：「我也覺得奧利塞有料 樓下直接登能兒是多討厭登貝萊」<br><i>—— 接住「登能兒」的梗反問，把整個留言區的 Dembélé 戰場渲染得更激烈。</i></li><li><b>足球宅43</b>（4/28 SF Predict題）<br>站「拜仁 + 兵工廠 🇩🇪🏴」：「未來第一人 奧利塞 拜人奪冠」<br><i>—— 預言 Olise 是未來足球第一人，雖然拜仁奪冠最後沒成真，但 Olise 的世界級Goal某種程度驗證了他的眼光。</i></li><li><b>看球狼60</b>（4/28 SF Predict題）<br>站「PSG + 兵工廠 🇫🇷🏴」：「登貝萊 金球獎先生 第一穩了」<br><i>—— 押對 PSG 進Final的少數派之一。「金球獎先生」的稱號被「登能兒」反嗆，是整個留言鏈的起點。</i></li></ol><p>本週留言區最大的看點是<b>「登貝萊 vs 登能兒」的諧音戰</b>，5 則最讚留言裡有 4 則跟這個梗有關。台灣球迷玩諧音的能力不容小覷。</p><h3>🎯 結果回顧：4/28 Predict題揭曉</h3><p>4/28 的「歐冠Semi-final哪兩隊進Final」5/7 早上揭曉。<b>正解 PSG + 兵工廠</b>，押中的 15 位（25%）自動領 +20 XP — 還有 +1 💎 Gems獎勵。最被看好的「拜仁 + 兵工廠」（41%）因為拜仁 1-1 PSG 出局而失利，這也是Arena運作以來首次出現「主流派全錯」的劇情。</p><h3>下週預告：歐冠Final倒數</h3><p>下週進入歐冠Final倒數三週（5/30 布達佩斯）<b>PSG vs 兵工廠</b>。同時英超也進入賽季最後三輪、保級戰跟歐冠資格戰白熱化。Arena會緊跟熱點Continue出題，包括FinalPredict、保級驚奇、世界盃倒數等等。Streak streak 還有里程碑獎勵（3 / 7 / 30 天額外 XP）— 看看誰能撐到 5/30 那一天。</p><h3>感謝參戰的你</h3><p>179 票、38 則留言 — 第二週的Arena明顯熱起來了。每一票都代表你的立場，每則留言都讓這個社群更精彩。下週見。</p>`
+  },
+  {
+    id:10, cat:'社群觀察', date:'2026-04-28', readTime:'5 min',
+    tournament:'all',  // 'all' = 三個賽事頁都Show（D台級內容，不綁特定 tournament）
+    title:'Musharib Arena首週戰報：96 票看懂台灣球迷在想什麼',
+    desc:'Arena運作首週累積 7 題、96 票、15 則留言。看哪題最熱、哪題最分裂、誰留下了全週最讚的一句話。',
+    body:`<h3>📊 一週Arena速覽</h3><p>從 4/21 到 4/27，Musharib Arena正式運作了滿七天。累積戰績：<b>7 題、96 票、15 則留言</b>。</p><p>樣本還小是事實，畢竟才剛上線一週。但票數分布已經看得出有趣的東西——有些議題大家壓倒性一邊倒，有些題真的吵翻了天。這篇就帶你看完首週Arena的全貌。</p><h3>🔥 最Popular TOP 3：球迷最有話講的議題</h3><p><b>1. Ekitike 阿基里斯腱斷裂缺席世界盃，法國還是奪冠Popular嗎？</b>（出題 4/21 · 33 票）</p><ul><li>還是，人才太多了 — <b>28 票（85%）</b></li><li>不是了，打擊太大 — 5 票（15%）</li></ul><p>當週週末焦點。儘管 Ekitike 整個世界盃確定報銷，球迷壓倒性押法國照樣是奪冠Popular。法國板凳深度的迷思深植人心。</p><p><b>2. 曼城登頂！Haaland 5  min破門送伯恩利降級，曼城能一路衝冠嗎？</b>（出題 4/24 · 19 票，Match 4/22）</p><ul><li>穩了，Guardiola 收割模式 — <b>8 票（42%）</b></li><li>還早，Rodri 傷缺是隱患 — 3 票（16%）</li><li>兵工廠還有機會反撲 — <b>8 票（42%）</b></li></ul><p>本週英超最大事件。曼城 1-0 伯恩利後升至榜首，但「曼城派」跟「兵工廠派」票數打成D手，看不出誰才是大宗意見。Rodri 警報只拿到 16%，看來大家覺得這沒戲唱。</p><p><b>3. Rodri 腹股溝傷退 1-6 週，曼城補賽優勢還能守住嗎？</b>（出題 4/22 · 14 票）</p><ul><li>能，Guardiola 總有備案 — <b>7 票（50%）</b></li><li>不能，Rodri 無可取代 — 3 票（21%）</li><li>要看傷多久，超過 4 週就危險 — 4 票（29%）</li></ul><p>半數球迷對 Pep 的應變能力有信心，但仍有四分之一鐵口直斷曼城撐不住。</p><h3>⚔️ 最分裂 TOP 3：球迷吵翻天的題</h3><p>用「分裂指數」算（每個選項票數越接近均勻分布越分裂，最高 100 分）：</p><p><b>1. 兵工廠 Havertz 和 Eze 雙雙傷退，歐冠半Final vs 馬競還能贏嗎？</b>（出題 4/27 · 分裂指數 91/100）</p><ul><li>照贏不誤，Arteta 板凳夠深 — <b>3 票（33%）</b></li><li>影響巨大，馬競Home可能輸球 — <b>3 票（33%）</b></li><li>Eze 能趕上，Havertz 比較危險 — 2 票（22%）</li><li>反正有 Odegaard 和 Rice，不怕 — 1 票（11%）</li></ul><p>四個選項票數 3 / 3 / 2 / 1，幾乎完美分散。同樣是兵工廠球迷，內部就分裂成樂觀派跟悲觀派。沒有壓倒性意見，可能因為這個問題本身就沒人有把握。</p><p><b>2. Rodri 腹股溝傷退（出題 4/22 · 分裂指數 88/100）</b></p><p>跟「最Popular #3」是同一題。三個選項都拿到不少票數，沒有一邊倒。</p><p><b>3. 曼城登頂！</b>（出題 4/24 · 分裂指數 88/100）</p><p>同樣登過「最Popular #2」。曼城派跟兵工廠派打成 8-8 D手，第三勢力（Rodri 警報）夾在中間。</p><h3>🤝 最一致 TOP 3：壓倒性多數的題</h3><p><b>1. 英超 vs 西甲，哪個聯賽水準更高？</b>（出題 4/25 · 英超 100%）</p><ul><li>英超，競爭更激烈 — <b>8 票（100%）</b></li><li>西甲，技術更頂尖 — 0 票（0%）</li></ul><p>經典題沒有冷門答案，全員投英超。台灣球迷的英超情結比想像中深，連個唱反調的都沒有。</p><p><b>2. Ekitike 缺席世界盃，法國還是奪冠Popular嗎？</b>（出題 4/21 · 「還是」85%）</p><p>同樣登上「最Popular #1」。法國板凳深度的信仰票濃度極高。</p><p><b>3. Rosenior 該下課嗎？</b>（出題 4/23 · 「該換」75%）</p><ul><li>該換了，毫無起色 — <b>6 票（75%）</b></li><li>再給機會，Injuries太多 — 2 票（25%）</li><li>問題在管理層不是教練 — 0 票（0%）</li></ul><p>切爾西連 5 場英超零Goals創 1912 年以來最差，球迷沒耐心了。8 票裡 6 票直接喊下課。</p><h3>💬 神留言精選 TOP 5</h3><p>讚數最多的留言們（樣本小，所以「最讚」也只是 1-2 個讚，但精彩程度不打折）：</p><ol><li><b>Offsides線84</b>（2 ❤️，Rodri 傷退題）<br>站「不能，Rodri 無可取代」：「沒他絕對守不住，等著翻車。」<br><i>—— 簡短有力的看衰派宣言。最終得到全週最高讚。</i></li><li><b>VAR魔人98</b>（1 ❤️，Ekitike 題）<br>站「還是，人才太多了」：「法國就算組一支去打 NBA 季後賽 也不會有缺人的困擾。」<br><i>—— 全週最幽默留言，把法國板凳深度比擬成 NBA 也是夠形象。</i></li><li><b>PK魂20</b>（1 ❤️，曼城登頂題）<br>站「兵工廠還有機會反撲」：「絕對是兵工廠。」<br><i>—— 槍迷的信念，三票難敵的執著。</i></li><li><b>Offsides線87</b>（曼城登頂題）<br>站「兵工廠還有機會反撲」：「我們站在第一 200 多天了，才給你們幾天尾巴就翹起來了。」<br><i>—— 兵工廠死忠的怒吼。把曼城支持者的「衝冠」自信狠狠嗆了一句，全週最有戲的留言之一。</i></li><li><b>PK魂20</b>（Rosenior 下課題）<br>站「該換了，毫無起色」：「切爾西等不及了，已經掰掰了。」<br><i>—— 簡潔到位，球迷的耐心已經磨光。</i></li></ol><h3>🔮 還在等開獎</h3><p>4/28 的Predict題「歐冠Semi-final：哪兩隊進Final？」要等到 5/7 兩場次回合（5/5、5/6）打完才會揭曉真正答案。投票時若有Sign In，猜中自動領 +20 XP。</p><h3>下週預告</h3><p>歐冠半Final次回合 5/5-5/6 開打、5/30 布達佩斯Final。世界盃也快進入倒數一個月。Arena會跟著熱點Continue出題，每天打開網站就會看到當天的題目。連續答題還有 streak Streak獎勵 — 看看誰能拚出全勤！</p><h3>感謝參戰的你</h3><p>96 票看似不多，但每一票都是真實的台灣球迷意見，每則留言都帶著熱情。下週見。</p>`
+  },
+  {
+    id:1, cat:'深度Analysis', date:'2026-03-27', readTime:'8 min',
+    title:'2026奪冠Popular全解析：法國、巴西、西班牙三強誰W出？',
+    desc:'本屆世界盃三大Popular各有優勢，從陣容深度、狀態、籤運三方面深度比較。',
+    body:`<h3>法國：紙面最強陣容</h3><p>Mbappé加盟皇馬後Profile能力達到生涯巔峰，搭配Dembélé的邊路突破和Tchouaméni的後腰保護，法國擁有本屆最均衡的陣容。唯一隱憂是更衣室的歷史問題以及Deschamps偏保守的戰術傾向。</p><h3>巴西：邊路最強組合</h3><p>Vinicius Jr. 和 Rodrygo 組成史上最強雙翼，年輕的 Endrick 提供禁區威脅。巴西的問題在於2022年的心理陰影——每次奪冠機會都在Semi-final附近告終，如何突破心魔是關鍵。</p><h3>西班牙：MID統治力</h3><p>Pedri-Gavi-Rodri 的MID三角是當今世界無可匹敵的組合，Lamine Yamal 的天才讓右路成為最大威脅。唯一問題仍是中鋒位置。</p><h3>Analysis師結論</h3><p>若論奪冠機率，法國略高（29%），其次巴西（24%），西班牙（20%）。但足球的美在於不確定性——任何一隊都可能在關鍵賽事失手。</p>`
+  },
+  {
+    id:2, cat:'黑馬Predict', date:'2026-03-27', readTime:'6 min',
+    title:'2026黑馬大Predict：誰將震驚世界？',
+    desc:'每屆世界盃都有黑馬，2026年的黑馬候選比任何一屆都更令人期待。',
+    body:`<h3>日本：亞洲最有力的衝擊者</h3><p>2022年擊敗德國和西班牙不是偶然，而是日本足球系統化發展的成果。歐洲豪門Player比例創歷史新高，2026年首次進入Quarter-final完全可期。</p><h3>摩洛哥：2022傳奇的延續</h3><p>Hakimi、Ziyech、En-Nesyri 核心班底健在，Regragui 的戰術成熟度更高。摩洛哥不再是黑馬，而是貨真價實的強隊。</p><h3>加拿大：Home的力量</h3><p>Davies 加 David 的組合是北美最危險的攻擊搭檔，加拿大Home的熱情球迷可以成為第12名Player。首次世界盃就打進Quarter-final？不是夢。</p><h3>奧地利：Rangnick的戰術革命</h3><p>Rangnick 把高強度壓迫體系帶到奧地利，效果驚人。Alaba 的領導加上整體戰術紀律，奧地利是本屆最被低估的歐洲Teams。</p>`
+  },
+  {
+    id:3, cat:'Group Analysis', date:'2026-03-27', readTime:'10 min',
+    title:'死亡組全解析：C組、F組、K組最難出線',
+    desc:'12個小組中，哪些組最為血腥？哪些強隊可能意外出局？',
+    body:`<h3>C組：西班牙、波蘭、厄瓜多、日本</h3><p>表面上西班牙穩拿第一，但第二名的競爭極為激烈。波蘭有 Lewandowski，日本有歐洲豪門軍團，厄瓜多有 Caicedo。任何一支Teams都可能意外出局。</p><h3>F組：阿根廷、土耳其、摩洛哥、宏都拉斯</h3><p>阿根廷雖是Popular，但土耳其和摩洛哥都具備令衛冕冠軍吃苦頭的能力。2022年阿根廷就曾在Group Stage輸給沙烏地阿拉伯——歷史不會重演，但也很難說。</p><h3>K組：加拿大、比利時、烏茲別克、突尼西亞</h3><p>比利時黃金一代的最後機會，加拿大Home氣勢如虹。兩支強隊共爭一個名額，必有一傷。</p>`
+  },
+  {
+    id:4, cat:'球星聚焦', date:'2026-03-27', readTime:'7 min',
+    title:'十大球星決定世界盃走向',
+    desc:'從Mbappé到Vinicius，從Bellingham到Son，誰將成為2026年的王者？',
+    body:`<h3>1. Kylian Mbappé（法國）</h3><p>加盟皇馬後如魚得水，速度、技術、Goals感All達到生涯最高點。他是本屆世界盃最完整的Player。</p><h3>2. Jude Bellingham（英格蘭）</h3><p>22歲的Bellingham已是皇馬主力，世界盃是他奠定傳奇地位的最佳舞台。</p><h3>3. Vinicius Jr.（巴西）</h3><p>連續兩年歐冠MVP級表現，帶領巴西突破心理障礙，奪取第六星。</p><h3>4. Lionel Messi（阿根廷）</h3><p>最後一屆世界盃，2022年的神話難以Copy，但Messi在大賽中的魔法無法Predict。</p><h3>5. Lamine Yamal（西班牙）</h3><p>19歲的天才，已經是西班牙不可缺少的核心。他的右路突破將令無數DEF噩夢連連。</p><h3>6. Florian Wirtz（德國）</h3><p>德國足球的新希望，靈動的技術和視野讓德國重新充滿創意。</p><h3>7. Son Heung-min（韓國）</h3><p>亞洲最佳Player，熱刺的精神領袖。帶領韓國突破Round of 16壁壘是他最大目標。</p><h3>8. Arda Güler（土耳其）</h3><p>皇馬的土耳其天才，大賽中一旦爆發，足以改變Match走向。</p><h3>9. Takefusa Kubo（日本）</h3><p>皇家社會的速度悍將，日本攻擊的核心。他的表現將決定日本能走多遠。</p><h3>10. Achraf Hakimi（摩洛哥）</h3><p>世界最佳右DEF，攻守俱佳，摩洛哥的進攻命脈。</p>`
+  },
+  {
+    id:5, cat:'戰術Analysis', date:'2026-03-27', readTime:'9 min',
+    title:'2026戰術革命：AIAnalysis現代足球五大趨勢',
+    desc:'高強度壓迫、假九號消失、雙後腰回歸——2026年世界盃的戰術將呈現哪些新面貌？',
+    body:`<h3>趨勢一：高強度壓迫成為主流</h3><p>從Rangnick的奧地利到Nagelsmann的德國，全場壓迫已成為頂級Teams的標配。2026年，能否有效對抗高強度壓迫將決定小Teams的命運。</p><h3>趨勢二：假九號戰術的消亡</h3><p>西班牙在2024歐洲盃以無中鋒戰術奪冠，但這在世界盃長Schedule中是否可持續？Morata的角色將是關鍵測試。</p><h3>趨勢三：雙後腰的回歸</h3><p>Tchouaméni+Camavinga、Rodri+Valverde——雙後腰組合讓MID更穩固，是大賽中對抗強敵的最佳選擇。</p><h3>趨勢四：右DEF成為最重要的位置</h3><p>Hakimi、Alexander-Arnold、Dani Carvajal——右DEF已成為現代足球進攻組織的核心樞紐。</p><h3>趨勢五：GK的出球革命</h3><p>從Alisson到Ter Stegen，頂級GK的出球能力讓Teams多了一名DEF。無法出球的GK在2026年將成為明顯弱點。</p>`
+  },
+  {
+    id:6, cat:'倒數專題', date:'2026-04-13', readTime:'8 min',
+    title:'世界盃倒數59天：16座球場巡禮，你最期待哪座？',
+    desc:'2026世界盃橫跨美加墨三國16座城市，從紐約到墨西哥城，每座球場都有獨特故事。',
+    body:`<h3>首次三國聯辦：史上最大規模世界盃</h3><p>2026世界盃將創下多項紀錄：48支Teams、104場Match、三國16座城市。這是FIFA史上規模最大的一屆，也是第一次橫跨兩個大陸的世界盃。</p><h3>美國 — 11座球場</h3><p><b>MetLife Stadium（紐約/紐澤西）</b>— Final場地，容納82,500人。紐約灣區的地標，曾舉辦超級盃。Final將在7月19日於此上演。</p><p><b>SoFi Stadium（洛杉磯）</b>— 造價50億美元的超級場館，可容納70,000人。半Final場地之一，科技感十足的屋頂設計將成為視覺亮點。</p><p><b>AT&T Stadium（達拉斯）</b>— 80,000座位，巨型螢幕是其標誌。Group Stage和Quarter-final賽場地，德州的炎熱天氣是Teams必須適應的Challenge。</p><p><b>Hard Rock Stadium（邁阿密）</b>— 65,000座位，開幕戰場地。6月11日，世界盃將在這裡拉開序幕，佛羅里達的濕熱氣候考驗Player體能。</p><p><b>其他場地</b>：NRG Stadium（休士頓）、Levi's Stadium（舊金山）、Mercedes-Benz Stadium（亞特蘭大）、Lincoln Financial Field（費城）、Lumen Field（西雅圖）、Gillette Stadium（波士頓）、Arrowhead Stadium（堪薩斯城）。</p><h3>墨西哥 — 3座球場</h3><p><b>Estadio Azteca（墨西哥城）</b>— 傳奇中的傳奇！唯一舉辦過兩屆世界盃Final的球場。1970年Pelé和1986年Maradona都在這裡登頂。海拔2,240公尺的「高原地獄」是客隊最頭痛的Home。</p><p><b>Estadio Akron（瓜達拉哈拉）</b>和<b>Estadio BBVA（蒙特雷）</b>也將承辦Group Stage。</p><h3>加拿大 — 2座球場</h3><p><b>BMO Field（多倫多）</b>和<b>BC Place（溫哥華）</b>。加拿大首次以主辦國身份參加世界盃，球迷熱情將達到前所未有的高度。溫哥華的室內球場不受天氣影響，是Group Stage的理想場地。</p><h3>氣候Challenge</h3><p>6-7月是北美夏季，邁阿密和達拉斯的氣溫可達35°C以上。FIFA已安排部分Match在晚間開踢，並設置飲水Pause。這將是歐洲和南美Teams的重大適應考驗。</p><h3>你最期待哪場？</h3><p>開幕戰在邁阿密、Final在紐約、傳奇的阿茲特克體育場——2026世界盃的場地本身就是一場盛宴。倒數59天，你準備好了嗎？</p>`
+  },
+  {
+    id:7, cat:'球星聚焦', date:'2026-04-13', readTime:'7 min',
+    title:'Lamine Yamal 的世界盃之路：19歲能否征服世界？',
+    desc:'從巴薩拉瑪西亞到2024歐洲盃冠軍，Yamal 正以驚人速度創造歷史。2026世界盃將是他的終極試煉。',
+    body:`<h3>少年天才的崛起</h3><p>Lamine Yamal 的故事像是從漫畫裡走出來的。2007年出生於巴塞隆納，15歲成為巴薩最年輕AppearancesPlayer，16歲成為西班牙國家隊最年輕Goals者，17歲在2024歐洲盃Final中Assists絕殺。</p><h3>2025/26賽季的蛻變</h3><p>本賽季的 Yamal 更加成熟：</p><ul><li>西甲15球8Assists，創U19Player單季紀錄</li><li>歐冠4球3Assists，在最大舞台證明自己</li><li>右路突破Success率62%，全歐洲第一</li><li>Start往中路移動，不再只是邊鋒</li></ul><h3>世界盃的角色</h3><p>在Luis de la Fuente 的體系中，Yamal 是不可替代的。他的右路突破 + Nico Williams 的左路衝擊，讓西班牙擁有歐洲最恐怖的兩翼。</p><p>但世界盃的Challenge不同於歐洲盃：</p><ul><li>48隊的殘酷賽制意味著More場Match</li><li>北美夏季的炎熱氣候考驗體能</li><li>面對的對手More元——南美和非洲Teams的身體對抗強度遠超歐洲</li></ul><h3>歷史級的年齡紀錄</h3><p>如果西班牙奪冠，19歲的 Yamal 將成為世界盃史上最年輕的冠軍核心Player。此前的紀錄屬於1958年的 Pelé（17歲）——但那時世界盃只有16支Teams。</p><h3>他能做到嗎？</h3><p>天賦無庸置疑，問題在於心理和體能。歐冠Quarter-final被馬競淘汰的經歷會是一堂課——世界盃不會給你第二次機會。但如果你看過他在歐洲盃半Final的那腳遠射，你就知道：這個少年，不怕大場面。</p>`
+  },
+  {
+    id:8, cat:'Group Analysis', date:'2026-04-19', readTime:'7 min',
+    title:'倒數53天：D組前瞻——主辦國美國能否突圍？',
+    desc:'美國、巴拉圭、澳洲、土耳其四隊混戰，48隊新制下的D組暗藏玄機。',
+    body:`<h3>主辦國的壓力與期待</h3><p>距離開幕僅剩53天，作為三大主辦國之一的美國，將在D組迎戰巴拉圭、澳洲與土耳其。這是自1994年以來，美國再次以地主身份參加世界盃——32年的等待，球迷的期望值已達到歷史高點。</p><h3>D組四隊全解析</h3><p><b>🇺🇸 美國（FIFARank第16）</b></p><p>Mauricio Pochettino 的Teams擁有史上最強的海外軍團：Christian Pulisic（AC米蘭）、Weston McKennie（尤文圖斯）、Tyler Adams（伯恩茅斯）。首戰6月12日在洛杉磯SoFi Stadium迎戰巴拉圭，Home氣勢將是他們最大的武器。去年友誼賽中，美國2-1擊敗巴拉圭和澳洲，但1-2不敵土耳其，ShowD組並非穩拿。</p><p><b>🇵🇾 巴拉圭</b></p><p>南美資格賽中最令人意外的晉級者之一。18場僅失10球，是南美防守最穩固的Teams之一。他們的問題在進攻端——18場只進14球，是所有南美直接晉級Teams中最少的。巴拉圭將以鐵桶陣迎戰美國，WL取決於能否抓住反擊機會。</p><p><b>🇦🇺 澳洲</b></p><p>2022年卡達世界盃打進Round of 16的記憶猶新，澳洲不甘於只當陪襯。雖然攻擊火力有限，但整體紀律性和團隊精神向來是他們的招牌。在溫哥華和西雅圖的Match中，氣候條件對他們相對友好。</p><p><b>🇹🇷 土耳其</b></p><p>D組的最大變數！土耳其自2002年世界盃Semi-final之後，連續缺席五屆世界盃，這將是他們第三次參賽。陣中擁有 Arda Güler（皇家馬德里）、Hakan Çalhanoğlu（國際米蘭）等歐洲豪門主力，攻擊火力是D組最強。去年友誼賽2-1擊敗美國更證明他們絕非軟柿子。</p><h3>Schedule與關鍵戰</h3><p>D組Schedule分佈在美國西岸和加拿大：</p><ul><li>6月12日：美國 vs 巴拉圭（洛杉磯 SoFi Stadium）</li><li>6月13日：澳洲 vs 土耳其（溫哥華 BC Place）</li><li>6月19日：美國 vs 澳洲（西雅圖 Lumen Field）</li><li>6月19日：土耳其 vs 巴拉圭（聖塔克拉拉 Levi's Stadium）</li><li>6月25日：土耳其 vs 美國（洛杉磯 SoFi Stadium）</li><li>6月25日：巴拉圭 vs 澳洲（聖塔克拉拉 Levi's Stadium）</li></ul><h3>48隊新制的影響</h3><p>本屆世界盃首次採用48隊制：12組各4隊，每組前兩名加上8支最佳第三名晉級Round of 32。這意味著即使在小組Rank第三，仍有機會晉級——對美國來說這是一張保險牌，但也可能讓Match變得保守：只要不大敗，第三名就有希望。</p><h3>Musharib Prediction</h3><p>美國挾Home之利，小組出線機率極高。真正的懸念是：誰拿第一？土耳其的攻擊天賦讓他們有實力搶走首位。巴拉圭的鐵血防守和澳洲的團隊韌性則會讓每場Match都不好踢。D組的關鍵戰：6月25日美國 vs 土耳其，這場Match很可能決定小組Rank。</p>`
+  },
+  {
+    id:9, cat:'InjuriesAnalysis', date:'2026-04-23', readTime:'8 min',
+    title:'倒數49天：史上最嚴重的世界盃賽前Injuries潮',
+    desc:'Rodrygo、Ekitike、Gnabry 確定缺席，Rodri、Neymar 狀態成疑——Injuries潮如何重塑世界盃格局？',
+    body:`<h3>史上最嚴重的賽前Injuries潮</h3><p>距離 2026 世界盃開幕僅剩 49 天，Injuries名單的長度已經超越近 20 年來任何一屆賽前同期。ACL 斷裂、阿基里斯腱撕裂、肌肉撕裂——頂級球星接連倒下，讓各國教練的選人計畫天翻地覆。</p><h3>確定缺席的球星</h3><ul><li><b>Rodrygo（巴西/皇家馬德里）</b>— 前十字韌帶斷裂，賽季報銷。巴西失去與 Vinicius Jr. 搭檔的雙翼之一，右路進攻火力大打折扣。</li><li><b>Hugo Ekitike（法國/利物浦）</b>— 歐冠Quarter-final次回合對巴黎時阿基里斯腱斷裂。這位 23 歲FWD本季英超表現亮眼，原本有望入選法國世界盃陣容。</li><li><b>Samu Aghehowa（西班牙/波爾圖）</b>— 二月對體育CP時前十字韌帶斷裂。本季聯賽 20 場攻入 12 球的他，無緣為西班牙出征。</li><li><b>Serge Gnabry（德國/拜仁慕尼黑）</b>— 右大腿內收肌撕裂，確定缺席世界盃。30 歲的他原本是 Nagelsmann 計畫中的重要棋子。</li><li><b>Juan Foyth（阿根廷/比利亞雷亞爾）</b>— 阿基里斯腱斷裂，賽季報銷。阿根廷後防線少了一個重要輪換選項。</li><li><b>Patrick Agyemang（美國/德比郡）</b>— 四月初阿基里斯腱重傷。主辦國美國損失一位本季表現搶眼的FWD（國家隊 14 場 6 球）。</li><li><b>Mohammed Salisu（迦納）</b>— 一月前十字韌帶斷裂，預計復健九個月。</li></ul><h3>狀態成疑的關鍵Player</h3><ul><li><b>Rodri（西班牙/曼城）</b>— 腹股溝傷退場，預計缺陣 1-6 週。若傷勢偏重，可能影響世界盃備戰。西班牙MID核心若缺席，戰術體系將面臨根本性改變。</li><li><b>Eder Militão（巴西/皇家馬德里）</b>— 左大腿後肌拉傷，初步評估為輕度。但巴西後防已損失 Rodrygo，不容再有任何閃失。</li><li><b>Alisson（巴西/利物浦）</b>— 反覆的腿後肌傷勢導致長期缺陣，本季恢復進度不理想，世界盃出賽存疑。</li><li><b>Neymar（巴西/山度士）</b>— 傷癒復出但狀態起伏不定，能否趕上世界盃仍是未知數。距開幕 49 天，留給他的Time不多。</li><li><b>Cristian Romero（阿根廷/熱刺）</b>— 四月中膝傷，與Time賽跑。衛冕冠軍的後防核心若缺席將是重大打擊。</li><li><b>Raphinha（巴西/巴塞隆納）</b>— 腿後肌撕裂，預計五月復出。Time緊迫但仍有希望趕上。</li></ul><h3>巴西成最大受災戶</h3><p>在所有世界盃參賽國中，巴西的Injuries情況最為嚴峻。Rodrygo 確定缺席、Militão 和 Alisson 狀態成疑、Neymar 復出之路崎嶇、Raphinha 與Time賽跑——五星巴西的世界盃之路蒙上厚重陰影。主教練必須啟用Sub方案，而 Endrick 和 Savinho 等年輕Player可能因此獲得More機會。</p><h3>殘酷Schedule是罪魁禍首</h3><p>這波Injuries潮並非偶然。2025/26 賽季的歐冠改制增加了Match場次，加上 FIFA 俱樂部世界盃和密集的國內聯賽，頂級Player的身體已被推向極限。據統計，本賽季世界盃級別Player的 ACL 撕裂數量，是過去 20 年同期賽前窗口的最高紀錄。</p><h3>對世界盃格局的影響</h3><p>Injuries潮重新洗牌了奪冠賠率：</p><ul><li><b>法國</b>：失去 Ekitike 但整體陣容深度仍是最強，影響有限</li><li><b>西班牙</b>：Samu 缺席 + Rodri 存疑，若 Rodri 無法出賽將是致命打擊</li><li><b>巴西</b>：多線受創，從奪冠Popular可能滑落至第二梯隊</li><li><b>阿根廷</b>：Foyth + Romero 的後防危機，衛冕之路荊棘密布</li><li><b>德國</b>：Gnabry 缺席削弱右路攻擊選項，但 Musiala 和 Wirtz 仍是殺手級武器</li></ul><h3>倒數 49 天的警鐘</h3><p>世界盃的魅力在於不確定性，而今年的Injuries潮更將這份不確定性推到了極致。哪些Teams能在逆境中重組陣容？哪些年輕Sub能把握機會一飛沖天？答案將在 6 月 11 日的墨西哥城阿茲特克球場開幕戰揭曉。</p>`
+  }
+];

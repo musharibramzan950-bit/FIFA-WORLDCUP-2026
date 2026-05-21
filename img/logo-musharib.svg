@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="48" fill="#1a1a2e" stroke="#f0c040" stroke-width="3"/>
+  <circle cx="50" cy="50" r="35" fill="none" stroke="#f0c040" stroke-width="1.5"/>
+  <!-- Football pentagon patches -->
+  <polygon points="50,20 58,26 55,36 45,36 42,26" fill="#f0c040"/>
+  <polygon points="50,80 58,74 55,64 45,64 42,74" fill="#f0c040"/>
+  <polygon points="20,50 26,42 36,45 36,55 26,58" fill="#f0c040"/>
+  <polygon points="80,50 74,42 64,45 64,55 74,58" fill="#f0c040"/>
+  <!-- M letter -->
+  <text x="50" y="57" font-family="Arial Black, sans-serif" font-size="28" font-weight="900" fill="#ffffff" text-anchor="middle">M</text>
+</svg>

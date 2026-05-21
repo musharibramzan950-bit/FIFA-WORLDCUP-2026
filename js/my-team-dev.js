@@ -1,0 +1,184 @@
+/* my-team-dev.js — 測試專用 devtools
+ * 用法（瀏覽器 console）：
+ *   MyTeamDev.enable()         // Enable beta（Show FAB + 啟用所有 hook）
+ *   MyTeamDev.disable()        // Close beta
+ *   MyTeamDev.status()         // Show目前狀態
+ *   MyTeamDev.reset()          // 完整重置：刪 my_team / team_player / league_progress + 清 localStorage flags
+ *                              // 之後可以再試「進站→投票→抽卡→建隊」整個新人流程
+ *   MyTeamDev.resetLocalOnly() // 只清 localStorage（不動 DB）→ 試「進站第一次彈Arena」之類
+ *   MyTeamDev.addTickets(n)    // 直接加 n 張抽券（測試抽卡 UI 用）
+ *   MyTeamDev.addRP(n)         // 直接加 RP 4 種各 n（測試訓練 UI）
+ *   MyTeamDev.addStamina(n)    // 直接補滿體力
+ *   MyTeamDev.simulateArenaVote()  // 模擬「Arena首投」flow，不用真投票
+ *   MyTeamDev.simulateDailyLogin() // 模擬每日Sign In觸發
+ *   MyTeamDev.simulatePredict5()   // 模擬Done 5 場Predict觸發
+ */
+(function () {
+  'use strict';
+
+  function _uid() {
+    try { if (typeof currentUser !== 'undefined' && currentUser?.id) return currentUser.id; }
+    catch (e) {}
+    return null;
+  }
+
+  function _localKeys() {
+    return [
+      'mt_beta',
+      'mt_pending_gacha',   // 舊版（v0.6 抽券 pending）
+      'mt_preview_cards',   // v0.7：preview 卡 ID 陣列
+      'mt_arena_vote_date_v1',
+      'mt_daily_login_date_v1',
+      'my_team_cache_v1',
+      // mt_predict_count_YYYY-MM-DD（多日累積）
+    ];
+  }
+
+  async function enable() {
+    localStorage.setItem('mt_beta', '1');
+    console.log('✅ my-team beta 已Enable，重新整理頁面以Show FAB');
+    console.log('   → location.reload()');
+  }
+
+  function disable() {
+    localStorage.removeItem('mt_beta');
+    console.log('✅ my-team beta 已Close，重新整理頁面 FAB 會消失');
+  }
+
+  function status() {
+    const enabled = localStorage.getItem('mt_beta') === '1';
+    const uid = _uid();
+    const team = window.MyTeam?.getCached();
+    console.log('=== my-team status ===');
+    console.log(`beta enabled: ${enabled}`);
+    console.log(`user id: ${uid || '(not logged in)'}`);
+    console.log(`team: `, team);
+    const preview = (() => { try { return JSON.parse(localStorage.getItem('mt_preview_cards') || '[]').length; } catch (e) { return 0; } })();
+    console.log(`pending preview cards (localStorage): ${preview}`);
+    console.log(`arena_vote_date: ${localStorage.getItem('mt_arena_vote_date_v1') || '(none)'}`);
+    console.log(`daily_login_date: ${localStorage.getItem('mt_daily_login_date_v1') || '(none)'}`);
+    const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' });
+    console.log(`predict count today: ${localStorage.getItem('mt_predict_count_' + today) || 0}`);
+  }
+
+  async function reset() {
+    const uid = _uid();
+    if (!uid) { console.error('❌ 沒Sign In'); return; }
+    if (!confirm('⚠️ 完整重置：會刪掉你的Teams / Player / 聯賽進度。確定？')) return;
+
+    console.log('🧹 Start重置 my-team...');
+    // 順序：user_coach / user_friend / user_inventory / user_quest_state → team_player → training_log → match_history → league_progress → my_team
+    // RLS 會檢查擁有權，自己刪自己的 row OK
+    for (const t of [
+      'user_coach','user_friend','user_inventory','user_quest_state',
+      'team_player','training_log','match_history','sponsor_state','facility_state','league_progress'
+    ]) {
+      const col = (t === 'team_player' || t === 'training_log') ? 'team_user_id' : 'user_id';
+      const { error } = await window.DB.from(t).delete().eq(col, uid);
+      if (error) console.warn(`  ⚠️ ${t}: ${error.message}`);
+      else console.log(`  ✓ cleared ${t}`);
+    }
+    // 最後刪 my_team
+    const { error: te } = await window.DB.from('my_team').delete().eq('user_id', uid);
+    if (te) console.warn(`  ⚠️ my_team: ${te.message}`);
+    else console.log('  ✓ cleared my_team');
+
+    resetLocalOnly();
+    console.log('✅ 完整重置Done。');
+    console.log('   Next：先 location.reload() 重整、再進Teams頁就會跑新手指引');
+    if (confirm('立刻重整頁面？（不重整的話 localStorage 還有舊 cache）')) location.reload();
+  }
+
+  function resetLocalOnly() {
+    // 清所有 mt_* localStorage（包含每日累計 mt_predict_count_YYYY-MM-DD）
+    const removed = [];
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i);
+      if (k && (k.startsWith('mt_') || k === 'my_team_cache_v1')) {
+        localStorage.removeItem(k);
+        removed.push(k);
+      }
+    }
+    // beta flag 保留以維持Show，除非 reset() 全清
+    localStorage.setItem('mt_beta', '1');
+    console.log(`✅ 清掉 localStorage: ${removed.length} 個 key（beta flag 保留）`);
+    console.log('   keys:', removed);
+  }
+
+  async function addTickets(n) {
+    n = parseInt(n) || 1;
+    const ok = await window.MyTeam?.awardTickets(n, 'devtool');
+    console.log(ok ? `✓ +${n} 抽券` : '❌ Defeat（沒Sign In或沒建隊？）');
+  }
+
+  async function addRP(n) {
+    n = parseInt(n) || 50;
+    const uid = _uid();
+    if (!uid) { console.error('❌ 沒Sign In'); return; }
+    const team = window.MyTeam.getCached();
+    if (!team || team === 'not_created') { console.error('❌ 還沒建隊'); return; }
+    const { error } = await window.DB.from('my_team').update({
+      rp_tactical: team.rp_tactical + n,
+      rp_physical: team.rp_physical + n,
+      rp_heart: team.rp_heart + n,
+      rp_idea: team.rp_idea + n,
+    }).eq('user_id', uid);
+    if (error) console.error('❌', error.message);
+    else {
+      await window.MyTeam.fetch();
+      console.log(`✓ 各 RP +${n}`);
+    }
+  }
+
+  async function addStamina(n) {
+    n = parseInt(n) || 5;
+    const ok = await window.MyTeam?.awardStamina(n, 'devtool');
+    console.log(ok ? `✓ +${n} 體力` : '❌ Defeat（已滿 or 沒建隊）');
+  }
+
+  // 再看一次新手指引（不會刪Teams、但會把 starter_pack_claimed 重置）
+  // Warning：Done後會再加 10 張Player到隊伍上
+  async function replayTutorial() {
+    const uid = _uid();
+    if (!uid) { console.error('❌ 沒Sign In'); return; }
+    if (!confirm('⚠️ 重看新手教學會再送你一次 10 連抽（會多 10 位Player）。確定？')) return;
+    const { error } = await window.DB.from('my_team')
+      .update({ starter_pack_claimed: false }).eq('user_id', uid);
+    if (error) { console.error('❌', error.message); return; }
+    console.log('✅ 已重置 starter_pack_claimed，重新整理頁面就會跳教學');
+    setTimeout(() => location.reload(), 600);
+  }
+
+  async function simulateArenaVote() {
+    // 清今天的 vote_date → 觸發 instant gacha
+    localStorage.removeItem('mt_arena_vote_date_v1');
+    console.log('模擬Arena首投 → 觸發 instant gacha 1 連');
+    await window.MyTeam?.triggerInstantGacha?.(1, 'arena_vote');
+  }
+
+  async function simulateDailyLogin() {
+    localStorage.removeItem('mt_daily_login_date_v1');
+    console.log('模擬每日Sign In首次 → 觸發 instant gacha 1 連');
+    await window.MyTeam?.triggerInstantGacha?.(1, 'daily_login');
+  }
+
+  async function simulatePredict5() {
+    console.log('模擬Done 5 場Predict → 觸發 instant gacha 2 連');
+    await window.MyTeam?.triggerInstantGacha?.(2, 'predict_5');
+  }
+
+  window.MyTeamDev = {
+    enable, disable, status,
+    reset, resetLocalOnly,
+    addTickets, addRP, addStamina,
+    replayTutorial,
+    simulateArenaVote, simulateDailyLogin, simulatePredict5,
+  };
+
+  // 在 console Show快速指南（僅 beta 開時Hint）
+  if (localStorage.getItem('mt_beta') === '1') {
+    console.log('%c🎮 my-team 測試工具已Loading', 'color:#f0c040;font-weight:bold');
+    console.log('打 MyTeamDev.status() 看目前狀態');
+    console.log('打 MyTeamDev.reset() 完全重置可從頭測新人流程');
+  }
+})();

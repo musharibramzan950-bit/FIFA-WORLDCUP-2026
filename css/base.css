@@ -1,0 +1,460 @@
+/* =============================================
+   BASE.CSS — 變數 / 重置 / 字型 / 導覽列 / Hero
+   ============================================= */
+
+/* ---------- CSS 變數 ---------- */
+:root {
+  --bg-primary:    #07091a;
+  --bg-secondary:  #0f1328;
+  --bg-card:       rgba(255,255,255,0.05);
+  --bg-card-hover: rgba(255,255,255,0.09);
+  --border:        rgba(255,255,255,0.10);
+  --border-accent: rgba(240,192,64,0.40);
+  --gold:    #f0c040;
+  --gold-dk: #c89a20;
+  --red:     #e53935;
+  --red-dk:  #b71c1c;
+  --blue:    #1e88e5;
+  --green:   #43a047;
+
+  /* 主題色（由賽事切換覆蓋） */
+  --accent:         #f0c040;
+  --accent-dk:      #c89a20;
+  --accent-glow:    rgba(240,192,64,0.35);
+  --accent-bg:      rgba(240,192,64,0.08);
+  --accent-bg-deep: rgba(240,192,64,0.05);
+  --accent-border:  rgba(240,192,64,0.40);
+  --accent-gradient: linear-gradient(90deg, #f0c040, #ff8c42);
+  --hero-gradient:  linear-gradient(160deg, rgba(240,192,64,0.08) 0%, transparent 40%),
+                    linear-gradient(220deg, rgba(229,57,53,0.06) 0%, transparent 40%);
+  --particle-a:     rgba(240,192,64,0.06);
+  --particle-b:     rgba(30,136,229,0.07);
+
+  /* 語意色彩 */
+  --success:    #4caf50;
+  --success-dk: #388e3c;
+  --warning:    #f5a623;
+  --warning-dk: #e09000;
+  --danger:     #f44336;
+  --danger-dk:  #d32f2f;
+  --info:       #29b6f6;
+  --orange:     #ff8c42;
+
+  --text-primary:   #f0f0f0;
+  --text-secondary: #90a4ae;
+  --text-muted:     #546e7a;
+
+  /* 間距比例 */
+  --sp-xs:  4px;
+  --sp-sm:  8px;
+  --sp-md:  16px;
+  --sp-lg:  24px;
+  --sp-xl:  32px;
+  --sp-2xl: 48px;
+
+  /* 字級比例 */
+  --fs-xs:  11px;
+  --fs-sm:  12px;
+  --fs-base: 14px;
+  --fs-md:  16px;
+  --fs-lg:  18px;
+  --fs-xl:  22px;
+  --fs-2xl: 28px;
+  --fs-3xl: 36px;
+
+  --header-h: 68px;
+  --radius:   14px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --shadow:   0 8px 32px rgba(0,0,0,0.45);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.25);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.5);
+  --transition: 0.28s cubic-bezier(0.4,0,0.2,1);
+
+  /* Z-index 層級系統 */
+  --z-base:     1;
+  --z-dropdown: 900;
+  --z-header:   1000;
+  --z-modal:    2000;
+  --z-overlay:  9999;
+  --z-toast:    10000;
+  --z-top:      99999;
+}
+
+/* ---------- 歐冠主題色覆蓋 ---------- */
+[data-tournament-active="ucl"] {
+  --accent:         #1a73e8;
+  --accent-dk:      #0d47a1;
+  --accent-glow:    rgba(26,115,232,0.35);
+  --accent-bg:      rgba(26,115,232,0.10);
+  --accent-bg-deep: rgba(26,115,232,0.06);
+  --accent-border:  rgba(26,115,232,0.40);
+  --accent-gradient: linear-gradient(90deg, #1a73e8, #5eb8ff);
+  --hero-gradient:  linear-gradient(160deg, rgba(26,115,232,0.10) 0%, transparent 40%),
+                    linear-gradient(220deg, rgba(13,71,161,0.08) 0%, transparent 40%);
+  --particle-a:     rgba(26,115,232,0.07);
+  --particle-b:     rgba(90,200,250,0.05);
+  --border-accent:  rgba(26,115,232,0.40);
+}
+
+/* ---------- 英超主題色覆蓋 ---------- */
+[data-tournament-active="epl"] {
+  --accent:         #00ff87;
+  --accent-dk:      #00cc6a;
+  --accent-glow:    rgba(0,255,135,0.30);
+  --accent-bg:      rgba(0,255,135,0.10);
+  --accent-bg-deep: rgba(0,255,135,0.05);
+  --accent-border:  rgba(0,255,135,0.40);
+  --accent-gradient: linear-gradient(90deg, #00ff87, #04f5ff);
+  --hero-gradient:  linear-gradient(160deg, rgba(61,25,91,0.15) 0%, transparent 40%),
+                    linear-gradient(220deg, rgba(0,255,135,0.08) 0%, transparent 40%);
+  --particle-a:     rgba(0,255,135,0.06);
+  --particle-b:     rgba(61,25,91,0.08);
+  --border-accent:  rgba(0,255,135,0.40);
+}
+
+/* ---------- 重置 ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* sticky footer 模式：main 撐滿剩餘空間，footer 永遠跟在 main 末端
+     之前 .page-section 用 min-height:100vh 導致短頁面下方有大空白，使用者誤以為頁尾就是這、不再往下滑 → 看不到 footer */
+  display: flex;
+  flex-direction: column;
+}
+#main-content { flex: 1 0 auto; }
+.main-footer { flex-shrink: 0; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+
+/* ---------- 捲軸 ---------- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--accent-dk); border-radius: 3px; }
+
+/* ---------- 粒子背景 ---------- */
+#particles-bg {
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, var(--particle-a) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 80%, var(--particle-b) 0%, transparent 60%),
+    var(--bg-primary);
+  pointer-events: none;
+}
+
+/* ---------- 導覽列 ---------- */
+#main-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(7,9,26,0.85);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  max-width: 1400px; margin: 0 auto;
+  display: flex; align-items: center; gap: 20px;
+  padding: 0 24px; height: var(--header-h);
+}
+.logo {
+  display: flex; align-items: center; gap: 12px;
+  cursor: pointer; flex-shrink: 0;
+}
+.logo-icon { font-size: 28px; filter: drop-shadow(0 0 8px var(--accent-glow)); }
+.logo-svg  { filter: drop-shadow(0 0 8px var(--accent-glow)); flex-shrink: 0; }
+.logo-title { display: block; font-size: 14px; font-weight: 700; color: var(--accent); line-height: 1; }
+.logo-sub   { display: block; font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+/* 賽事切換器 */
+.tournament-switcher {
+  display: flex; gap: 4px; flex-shrink: 0;
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  border: 1px solid var(--border);
+}
+.tournament-btn {
+  display: flex; align-items: center; gap: 4px;
+  padding: 5px 12px; border-radius: var(--radius-sm);
+  font-size: 13px; font-weight: 600;
+  color: var(--text-secondary);
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.tournament-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255,255,255,0.06);
+}
+.tournament-btn.active {
+  color: #fff;
+  background: linear-gradient(135deg, var(--tournament-color, var(--accent)), var(--tournament-accent, var(--accent-dk)));
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.tournament-btn .t-label { pointer-events: none; }
+.tournament-btn .t-logo { height: 20px; width: 20px; object-fit: contain; vertical-align: middle; pointer-events: none; }
+
+.main-nav {
+  display: flex; gap: 2px; margin-left: auto;
+}
+.nav-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 8px 10px; border-radius: var(--radius-sm);
+  color: var(--text-secondary); font-size: 12px; font-weight: 500;
+  transition: var(--transition);
+  position: relative;
+  white-space: nowrap;
+}
+.nav-btn span { white-space: nowrap; }
+.nav-btn i { font-size: 16px; }
+/* 8 顆 nav 在較窄螢幕擠不下 → 1100px 以下縮字級避免換行 */
+@media (max-width: 1100px) {
+  .nav-btn { padding: 7px 7px; font-size: 11px; }
+  .nav-btn i { font-size: 14px; }
+}
+.nav-btn:hover { color: var(--text-primary); background: var(--bg-card); }
+.nav-btn.active { color: var(--accent); }
+.nav-btn.active::after {
+  content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
+  width: 20px; height: 2px; background: var(--accent); border-radius: 2px;
+}
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  padding: 8px; margin-left: auto;
+  position: relative;
+}
+/* 任何模組註冊Notification（friend-room / rogue / 任務...）→ 漢堡按鈕右上紅點 */
+.hamburger.has-notif::after {
+  content: '';
+  position: absolute;
+  top: 4px; right: 4px;
+  width: 9px; height: 9px;
+  background: #ff3b30;
+  border-radius: 50%;
+  border: 2px solid var(--bg-base, #0e1430);
+  box-shadow: 0 0 8px rgba(255,59,48,0.75);
+  animation: rogue-dot-pulse 1.4s ease-in-out infinite;
+  z-index: 1;
+}
+.hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--text-primary); border-radius: 2px;
+  transition: var(--transition);
+}
+
+.mobile-nav {
+  display: none; padding: 8px 16px 12px;
+  border-top: 1px solid var(--border);
+}
+.mobile-nav .nav-btn { flex-direction: row; gap: 10px; width: 100%; padding: 12px 16px; }
+.mobile-nav-status {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 16px; margin-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 13px; font-weight: 700; color: var(--text-secondary);
+}
+.mobile-nav-stat { display: flex; align-items: center; gap: 4px; }
+.mobile-nav-stat-icon { font-size: 14px; }
+
+/* ---------- 主內容區 ---------- */
+#main-content { padding-top: var(--header-h); position: relative; z-index: 1; }
+/* min-height 拿掉，改用 sticky footer pattern（body flex column + main flex:1）
+   原本 min-height:100vh 在短頁面留下大空白，使用者以為頁尾就是這，看不到 footer */
+.page-section { display: none; }
+.page-section.active { display: block; animation: pageFadeIn 0.35s ease; }
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; min-height: 92vh;
+  display: flex; flex-direction: column; justify-content: center;
+  overflow: hidden;
+  background: var(--hero-gradient);
+}
+.hero-bg-overlay {
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,0.015) 60px, rgba(255,255,255,0.015) 61px),
+    repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,0.015) 60px, rgba(255,255,255,0.015) 61px);
+}
+.hero-content {
+  position: relative; z-index: 1;
+  max-width: 1000px; margin: 0 auto;
+  padding: 60px 24px 40px; text-align: center;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 18px; border-radius: 999px;
+  border: 1px solid var(--border-accent);
+  background: var(--accent-bg);
+  color: var(--accent); font-size: 12px; font-weight: 700;
+  letter-spacing: 2px; margin-bottom: 28px;
+}
+.hero-title {
+  font-size: clamp(42px, 8vw, 88px);
+  font-weight: 900; line-height: 1.05;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+.hero-highlight {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-desc {
+  font-size: 16px; color: var(--text-secondary);
+  max-width: 600px; margin: 0 auto 36px; line-height: 1.7;
+}
+
+/* 倒計時 */
+.countdown-container {
+  margin-bottom: 36px;
+}
+.countdown-label {
+  font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; letter-spacing: 1px;
+}
+.countdown-blocks {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+}
+.countdown-block {
+  display: flex; flex-direction: column; align-items: center;
+  background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 20px; min-width: 80px;
+  backdrop-filter: blur(8px);
+}
+.countdown-num {
+  font-size: 42px; font-weight: 900; color: var(--accent);
+  line-height: 1; font-variant-numeric: tabular-nums;
+}
+.countdown-unit { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+.countdown-sep { font-size: 32px; font-weight: 900; color: var(--accent-dk); margin-bottom: 16px; }
+.countdown-date {
+  margin-top: 14px; font-size: 13px; color: var(--text-muted);
+}
+
+/* Hero 按鈕 */
+.hero-actions { display: flex; gap: 16px; justify-content: center; margin-bottom: 0; }
+.btn-primary {
+  display: flex; align-items: center; gap: 8px;
+  padding: 14px 32px; border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--accent), var(--accent-dk));
+  color: #07091a; font-weight: 700; font-size: 15px;
+  transition: var(--transition);
+  box-shadow: 0 4px 24px var(--accent-glow);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--accent-glow); }
+.btn-secondary {
+  display: flex; align-items: center; gap: 8px;
+  padding: 14px 32px; border-radius: var(--radius);
+  border: 1px solid var(--border-accent);
+  background: var(--accent-bg);
+  color: var(--accent); font-weight: 700; font-size: 15px;
+  transition: var(--transition);
+}
+.btn-secondary:hover { background: var(--accent-bg); transform: translateY(-2px); }
+
+/* Hero 統計 */
+.hero-stats {
+  position: relative; z-index: 1;
+  display: flex; justify-content: center; gap: 0;
+  border-top: 1px solid var(--border);
+  background: rgba(0,0,0,0.2);
+}
+.hero-stat {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 24px 40px;
+  border-right: 1px solid var(--border);
+}
+.hero-stat:last-child { border-right: none; }
+.hero-stat-num { font-size: 36px; font-weight: 900; color: var(--accent); }
+.hero-stat-label { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+
+/* ---------- 頁面內 Hero ---------- */
+.page-hero {
+  text-align: center; padding: 60px 24px 40px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--accent-bg-deep) 0%, transparent 100%);
+}
+.page-hero h1 { font-size: 36px; font-weight: 900; margin-bottom: 10px; }
+.page-hero h1 i { color: var(--accent); margin-right: 12px; }
+.page-hero p { color: var(--text-secondary); font-size: 15px; }
+
+/* ---------- 通用 Section ---------- */
+.home-section {
+  max-width: 1400px; margin: 0 auto;
+  padding: 40px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.section-header {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.section-header h2 {
+  font-size: 22px; font-weight: 800;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-header h2 i { color: var(--accent); }
+.section-badge {
+  padding: 3px 12px; border-radius: 999px;
+  background: var(--accent-bg); border: 1px solid var(--border-accent);
+  color: var(--accent); font-size: 12px; font-weight: 600;
+}
+.link-btn {
+  margin-left: auto; color: var(--accent); font-size: 14px; font-weight: 600;
+  transition: var(--transition);
+}
+.link-btn:hover { text-decoration: underline; }
+
+/* ---------- 頁腳 ---------- */
+.main-footer {
+  border-top: 2px solid var(--accent-border);
+  background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.55) 100%);
+  /* padding-bottom 加大：避免左下/右下浮動按鈕(bottom:24px)蓋住 footer 底部內容 */
+  padding: 32px 24px 100px;
+  position: relative;
+  z-index: 2;
+}
+.footer-inner {
+  max-width: 1400px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; gap: 20px;
+  align-items: center; justify-content: space-between;
+}
+.footer-logo { display: flex; align-items: center; gap: 14px; font-size: 24px; }
+.footer-title { font-size: 14px; font-weight: 700; color: var(--accent); }
+.footer-sub   { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.footer-info  { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--text-secondary); text-align: right; }
+
+/* ---------- RWD ---------- */
+@media (max-width: 768px) {
+  .header-inner { gap: 8px; padding: 0 10px; }
+  .logo-title { font-size: 11px; }
+  .logo-svg { width: 30px; height: 34px; }
+  .logo-sub { font-size: 9px; }
+  .main-nav { display: none; }
+  .hamburger { display: flex; margin-left: auto; flex-shrink: 0; z-index: 10; }
+  .tournament-switcher { flex: 1 1 auto; min-width: 0; justify-content: center; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 2px; }
+  .tournament-btn { padding: 5px 8px; font-size: 12px; border-radius: 8px; }
+  .tournament-btn .t-label { display: none; }
+  .tournament-btn .t-logo { height: 20px; width: 20px; }
+  .tournament-btn.active { box-shadow: 0 2px 10px rgba(0,0,0,0.4); }
+  .mobile-nav.open { display: flex; flex-direction: column; }
+  .hero-stats { flex-wrap: wrap; }
+  .hero-stat { padding: 16px 20px; flex: 1 1 40%; }
+  .countdown-block { min-width: 62px; padding: 10px 14px; }
+  .countdown-num { font-size: 30px; }
+  .hero-actions { flex-direction: column; align-items: center; }
+  .page-hero { padding: 30px 16px 20px; }
+  .page-hero h1 { font-size: 26px; }
+  .page-hero p { font-size: 13px; }
+  .home-section { padding: 28px 16px; }
+  .section-header { margin-bottom: 20px; }
+  .footer-info { text-align: left; }
+}
